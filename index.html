@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>李曉盈 草屯房產顧問</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* 版面：手機優先單欄，頂部導覽、底部固定聯絡列 */
+  --bg:#f6f8f7; --card:#ffffff; --ink:#14302f; --muted:#5b706e; --line:#dbe4e2;
+  --brand:#0f5257; --brand-ink:#ffffff; --accent:#e4572e; --soft:#e3efed;
+  --display:"Noto Serif TC","Songti TC",serif; --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1b1b; --card:#172626; --ink:#e8f1ef; --muted:#9db4b1; --line:#2a3f3e;
+  --brand:#5cc2c0; --brand-ink:#0b1d1d; --accent:#ff7a52; --soft:#1d3333; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f1b1b; --card:#172626; --ink:#e8f1ef; --muted:#9db4b1; --line:#2a3f3e;
+  --brand:#5cc2c0; --brand-ink:#0b1d1d; --accent:#ff7a52; --soft:#1d3333; color-scheme:dark;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--body);padding-bottom:76px}
+h1,h2,h3{font-family:var(--display);line-height:1.3;margin:0;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 20px;border-radius:10px;border:1.5px solid var(--brand);background:transparent;color:var(--brand);font:700 16px var(--body);text-decoration:none;cursor:pointer}
+.btn.primary{background:var(--brand);color:var(--brand-ink)}
+.btn.hot{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:56px}
+.logo{font:700 18px var(--display);white-space:nowrap;text-decoration:none}
+.logo small{font:500 12px var(--body);color:var(--muted);margin-left:6px}
+.nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto;min-width:0;scrollbar-width:none}
+.nav a{padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap;color:var(--muted)}
+.nav a:hover{background:var(--soft);color:var(--ink)}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top">李曉盈<small>房產顧問</small></a>
+    <nav class="nav" aria-label="主選單">
+      <a href="#picks">精選物件</a><a href="#all">全部物件</a><a href="#more">更多物件</a><a href="#service">服務</a><a href="#calc">房貸試算</a><a href="#contact">聯絡</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{padding:34px 0 30px;background:linear-gradient(180deg,var(--soft),var(--bg))}
+.hero .tag{display:inline-block;font-size:14px;font-weight:700;color:var(--brand);background:var(--card);border:1px solid var(--line);padding:4px 12px;border-radius:99px}
+.hero h1{font-size:clamp(28px,7vw,44px);margin:14px 0 10px}
+.hero p{max-width:34em;color:var(--muted);margin:0 0 20px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:10px}
+.hgrid{display:grid;gap:22px;align-items:center;grid-template-columns:1fr}
+.me{width:min(60%,240px);height:auto;border-radius:16px;justify-self:center;border:4px solid var(--card);box-shadow:0 6px 20px rgba(0,0,0,.12)}
+@media (min-width:700px){.hgrid{grid-template-columns:260px 1fr;gap:36px}.me{width:100%}}
+.areas{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.areas span{font-size:14px;padding:3px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.num{margin-top:14px;font-size:15px;color:var(--muted)}
+.num b{color:var(--ink);font-size:18px;letter-spacing:.5px}
+</style>
+<section class="hero" id="top">
+  <div class="wrap hgrid">
+   <img class="me" src="portrait.jpg" alt="房產顧問李曉盈">
+   <div>
+    <span class="tag">永慶不動產 草屯幸福加盟店</span>
+    <h1>買房、賣房，<br>找草屯在地的李曉盈</h1>
+    <p>草屯、南投一帶的住宅、土地與店面，從看屋、估價到議價、過戶，我陪你一路談清楚。</p>
+    <div class="acts">
+      <a class="btn primary" href="tel:0933419819">撥打 0933-419819</a>
+      <a class="btn hot" href="https://lin.ee/EuOuD2A" target="_blank" rel="noopener">加 LINE</a>
+      <a class="btn" href="#picks">看精選物件</a>
+    </div>
+    <p class="num">電話：<b>0933-419819</b></p>
+    <div class="areas"><span>草屯</span><span>南投市</span><span>名間</span></div>
+   </div>
+  </div>
+</section>
+
+<style>
+section.blk{padding:38px 0}
+.blk h2{font-size:26px;margin-bottom:6px}
+.blk .sub{color:var(--muted);margin:0 0 20px}
+.note{display:inline-block;font-size:13px;color:var(--accent);border:1px dashed var(--accent);border-radius:6px;padding:2px 8px;margin-bottom:16px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card svg{display:block;width:100%;height:auto;background:var(--soft)}
+.card .in{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:18px}
+.card .price{font:700 22px var(--body);color:var(--accent)}
+.card .price small{font-size:14px;color:var(--muted);font-weight:500}
+.card ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.card li{font-size:13px;background:var(--soft);padding:2px 10px;border-radius:99px}
+.card img{display:block;width:100%;height:auto}
+.card.feat{max-width:720px}
+.card .price s{font-size:15px;color:var(--muted);font-weight:500;margin-left:6px}
+.card .price em{font-style:normal;font-size:13px;color:#fff;background:var(--accent);padding:2px 10px;border-radius:99px;margin-left:6px;vertical-align:middle}
+.card .desc{margin:0;font-size:15px;color:var(--muted)}
+.card .row{display:flex;gap:8px;margin-top:auto;padding-top:8px}
+.card .row .btn{flex:1;min-height:42px;padding:0 10px;font-size:15px}
+</style>
+<section class="blk" id="picks">
+  <div class="wrap">
+    <h2>精選物件</h2>
+    <p class="sub">每間都可以直接打電話或複製資訊問我，我回覆最快。</p>
+    <div class="grid" id="cards"></div>
+    <p class="sub" style="margin-top:18px">更多物件陸續上架，也可以直接問我有沒有符合你預算的。</p>
+  </div>
+</section>
+
+<style>
+.all .bar2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;min-width:0;scrollbar-width:none;padding:2px}
+.chip{flex:0 0 auto;min-height:40px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 15px var(--body);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink);font-weight:700}
+.bar2 select{width:auto;min-width:150px}
+.cnt{font-size:14px;color:var(--muted);margin:0 0 10px}
+.rail-wrap{position:relative}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin;outline-offset:2px}
+.lc{flex:0 0 auto;width:min(78vw,290px);min-width:0;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:0;font:inherit;color:inherit;cursor:pointer}
+.lc .ph{aspect-ratio:4/3;background:var(--soft);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.lc .ph img,.lc .ph svg{width:100%;height:100%;object-fit:cover;display:block}
+.lc .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:5px;flex:1}
+.lc .tg{align-self:flex-start;font-size:12px;font-weight:700;color:var(--brand);background:var(--soft);padding:1px 9px;border-radius:99px}
+.lc h3{font-size:16px;line-height:1.4}
+.lc .pr{font:700 21px var(--body);color:var(--accent);font-variant-numeric:tabular-nums}
+.lc .pr small{font-size:13px;color:var(--muted);font-weight:500}
+.lc .pr s{font-size:13px;color:var(--muted);font-weight:500;margin-left:4px}
+.lc .pr em{font-style:normal;font-size:12px;color:#fff;background:var(--accent);padding:1px 8px;border-radius:99px;margin-left:4px;vertical-align:middle}
+.lc .sp{font-size:13px;color:var(--muted);margin:0}
+.lc .mr{font-size:13px;color:var(--brand);font-weight:700;margin-top:auto;padding-top:4px}
+.rbtn{position:absolute;top:36%;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer;display:none}
+.rbtn.l{left:-8px}.rbtn.r{right:-8px}
+@media (hover:hover) and (min-width:760px){.rbtn{display:block}}
+.hint{font-size:13px;color:var(--muted);text-align:center;margin:0}
+.empty{padding:30px 10px;color:var(--muted)}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.sheet{background:var(--card);color:var(--ink);width:min(560px,100%);max-height:92%;overflow-y:auto;border-radius:18px 18px 0 0;position:relative}
+@media (min-width:700px){.ov{align-items:center}.sheet{border-radius:18px}}
+.sheet .x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:22px;cursor:pointer;z-index:2}
+.sheet .ph{aspect-ratio:4/3;background:var(--soft)}
+.sheet .ph img,.sheet .ph svg{width:100%;height:100%;object-fit:contain;display:block}
+.sheet .bd{padding:16px 18px 20px;display:flex;flex-direction:column;gap:10px}
+.sheet h3{font-size:21px}
+.sheet .pr{font:700 28px var(--body);color:var(--accent)}
+.sheet .pr small{font-size:15px;color:var(--muted);font-weight:500}
+.sheet .pr s{font-size:15px;color:var(--muted);font-weight:500;margin-left:6px}
+.sheet .pr em{font-style:normal;font-size:13px;color:#fff;background:var(--accent);padding:2px 10px;border-radius:99px;margin-left:6px;vertical-align:middle}
+.sheet dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+.sheet dl div{background:var(--soft);border-radius:10px;padding:8px 12px}
+.sheet dt{font-size:12px;color:var(--muted)}
+.sheet dd{margin:0;font-weight:700}
+.sheet .ds{margin:0;color:var(--muted)}
+.sheet .acts{display:flex;gap:8px;flex-wrap:wrap}
+.sheet .acts .btn{flex:1;min-width:120px}
+.sheet .nt{font-size:12px;color:var(--muted);margin:0}
+</style>
+<section class="blk all" id="all">
+  <div class="wrap">
+    <h2>全部待售物件</h2>
+    <p class="sub">左右滑動看更多，點進去看簡介。價格和狀態可能變動，請來電確認。</p>
+    <div class="bar2">
+      <div class="chips" id="tchips" role="group" aria-label="物件類型"></div>
+      <label for="flt-price" style="margin:0;font-size:14px">總價</label>
+      <select id="flt-price">
+        <option value="all">全部</option><option value="0-500">500 萬以下</option><option value="500-1000">500～1,000 萬</option><option value="1000-2000">1,000～2,000 萬</option><option value="2000-99999">2,000 萬以上</option>
+      </select>
+    </div>
+    <p class="cnt" id="cnt" aria-live="polite"></p>
+    <div class="rail-wrap">
+      <button class="rbtn l" id="rl" type="button" aria-label="上一頁">‹</button>
+      <div class="rail" id="rail" tabindex="0" aria-label="物件列表，可左右捲動"></div>
+      <button class="rbtn r" id="rr" type="button" aria-label="下一頁">›</button>
+    </div>
+    <p class="hint">← 左右滑動看更多 →</p>
+  </div>
+</section>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="物件簡介"><div class="sheet" id="sheet"></div></div>
+<script>
+(function(){
+  var PHONE='0933-419819', LINE='https://lin.ee/EuOuD2A';
+  var TYPES=[['all','全部'],['villa','別墅透天'],['apt','電梯華廈'],['shop','店面店住'],['land','土地農舍']];
+  var TN={villa:'別墅透天',apt:'電梯華廈',shop:'店面店住',land:'土地農舍',other:'精選',ind:'廠房'};
+  // type,title,area,price,oldPrice,ping,layout,floor,img,desc
+  var D=[
+   ['villa','豐境大宅 角間孝親 4 套房雙車別墅','南投市成功東路',2388,2480,'77.26','4房3廳5衛','1~3/3樓','listing1.jpg','全新別墅，角間三面採光。一樓規劃孝親房，長輩不用爬樓梯也住得舒適。'],
+   ['apt','英倫天琴 頂樓視野 3 房平車','南投市文化路',1150,0,'44.35','3房2廳2衛','7/7樓','listing2.jpg','頂樓高樓層，視野開闊，格局方正、採光通風佳。附平面車位，拎包即可入住。'],
+   ['apt','久樘四季 VILLA 精選 2 房','草屯鎮富春路',798,858,'28.24','2房2廳1衛','2/12樓'],
+   ['villa','草屯全新雙車位五樓電梯別墅','草屯鎮中正路',1680,1780,'67.45','3房2廳5衛','1~5/5樓'],
+   ['shop','草屯中正路百坪旗艦店面','草屯鎮中正路',2680,0,'152.90','店面，8房2廳4衛','1~5/5樓'],
+   ['villa','草屯稀有六房臨路車庫別墅','草屯鎮玉屏路',1380,0,'67.84','6房2廳3衛','1~4/4樓'],
+   ['villa','草屯親水公園虎山重劃區透天','草屯鎮正義街',898,988,'41.98','6房3廳4衛','1~2/2樓'],
+   ['apt','草屯中山臻邸兩房平車','草屯鎮中山街',1130,0,'33.14','2房1廳1衛','10/15樓'],
+   ['villa','南投自立車庫透天','南投市自立一路',898,0,'44.93','3房3廳3衛','1~3/3樓'],
+   ['apt','草屯之星大兩房高樓層','草屯鎮芬草路二段',768,0,'30.12','2房2廳1衛','9/12樓'],
+   ['shop','水里正市區旁四房臨路店住','水里鄉水信路一段',498,0,'43.28','4房1廳3衛','1~3/3樓'],
+   ['apt','草屯群合 iDo 兩房平車','草屯鎮北投路',858,1158,'34.60','2房1廳1衛','11/12樓'],
+   ['land','田尾 68 米面寬農舍','彰化縣田尾鄉三豐路',1396,0,'32.31','1房1廳','1/1樓'],
+   ['apt','富宇博愛苑大兩房','草屯鎮博愛路',998,1028,'38.24','2房2廳1衛','3/15樓'],
+   ['land','南投正市區百坪商業建地','南投市包尾段',2688,3180,'土地145.20','',''],
+   ['apt','草屯昌祐敦和三房平車（預售）','草屯鎮成功路一段',1268,1288,'42.02','3房2廳2衛','7/14樓'],
+   ['villa','草屯稀有大六房車庫別墅','草屯鎮玉屏路',1130,1280,'75.87','6房2廳3衛','1~4/4樓'],
+   ['villa','草屯七大房電梯雙車豪墅','草屯鎮新庄一路',2680,2880,'94.52','7房3廳7衛','1~5/5樓'],
+   ['land','集集北勢坑段農牧用地','集集鎮北勢坑段',388,510,'土地2,597.35','',''],
+   ['apt','富宇中山溱邸挑高兩房','草屯鎮中山街',1299,1498,'33.14','2房1廳1衛','1/15樓'],
+   ['apt','芬園廣宣薪世代三房平車','彰化縣芬園鄉嘉東街',898,928,'29.28','3房2廳2衛','7/7樓'],
+   ['shop','草屯復興路前後臨路店住','草屯鎮復興路',1090,1160,'53.13','4房3廳3衛','1~4/4樓'],
+   ['villa','東草屯全新整理車庫透天','草屯鎮玉屏路',798,868,'34.94','3房2廳3衛','1~2/2樓'],
+   ['villa','草屯將軍廟旁全新整理透天','草屯鎮中正路',768,838,'33.12','4房3廳2衛','1~2/2樓'],
+   ['land','草屯陽明山 13 米面寬丙建送組合屋','南投縣草屯鎮',780,0,'土地78.71','',''],
+   ['villa','近南開輕屋齡清水模電梯雙車墅','南投縣草屯鎮',2480,0,'82.90','3房3廳4衛','1~4/4樓'],
+   ['apt','南投福崗晴園兩年新屋三房平車','南投縣南投市',798,0,'32.63','3房1廳2衛','2/5樓'],
+   ['apt','南投吉富市全新未住三房景觀戶','南投縣南投市',1088,0,'40.18','3房2廳2衛','8/12樓'],
+   ['land','草屯北投段三面路農地','南投縣草屯鎮',1428,0,'土地338.80','',''],
+   ['villa','草屯中興圓環虎山路旁別墅','南投縣南投市',1250,0,'59.91','4房3廳3衛','1~3/3樓'],
+   ['villa','草屯東草屯交流道 33 米大面寬大平房','南投縣草屯鎮',1698,0,'42.05','3房2廳2衛','1~2/2樓'],
+   ['shop','草屯形象商圈正育英街稀有金店面','南投縣草屯鎮',1780,0,'50.72','7房2廳4衛','1~4/4樓'],
+   ['apt','草屯碧山質感二房','南投縣草屯鎮',900,0,'28.17','2房2廳1衛','2/5樓'],
+   ['apt','南崗就業核心低總價電梯套房 3A','南投縣南投市',430,0,'14.02','1房1廳1衛','3/5樓'],
+   ['apt','草屯幸福時光兩房雙衛浴車位廈','南投縣草屯鎮',798,0,'30.84','2房2廳2衛','9/11樓'],
+   ['villa','全新雙車美墅交通便利','南投縣草屯鎮',1520,0,'52.15','4房3廳3衛','1~3/3樓'],
+   ['land','田尾正中正路二段雙面路農地','彰化縣田尾鄉',849,0,'土地446.79','',''],
+   ['apt','南崗就業核心低總價電梯套房 3B','南投縣南投市',367,0,'11.96','1房1廳1衛','3/5樓'],
+   ['apt','大華縱橫高鐵站前大兩房','台中市烏日區',1528,0,'35.67','2房1廳2衛','14/24樓'],
+   ['apt','草屯市區幸福天空高樓層三房','南投縣草屯鎮',1480,1580,'46.62','3房2廳2衛','11/11樓'],
+   ['ind','南崗核心乙工區千坪廠房','南投縣南投市',21651,0,'158.71','','1~2/2樓'],
+   ['shop','碧峰黃金店住合一 4 房 4 衛','南投縣草屯鎮',1280,1380,'34.04','4房3廳4衛','1~2/2樓'],
+   ['villa','仁美核心全新雙車別墅','台中市大里區',2198,2250,'58.38','4房3廳4衛','1~4/4樓'],
+   ['apt','草屯市中心大觀天下景觀三房','南投縣草屯鎮',658,0,'37.28','3房2廳2衛','7/10樓'],
+   ['villa','南投興大特區七大房透天','南投縣南投市',1260,0,'47.54','7房3廳3衛','1~3/3樓']
+  ].map(function(r,i){return{i:i,t:r[0],n:r[1],a:r[2],p:r[3],o:r[4],g:r[5],l:r[6],f:r[7],img:r[8]||'',d:r[9]||''};});
+  var ART={
+   villa:'<svg viewBox="0 0 320 240" aria-hidden="true"><rect width="320" height="240" fill="#e3efed"/><rect y="180" width="320" height="60" fill="#9ccfc4"/><rect x="70" y="90" width="180" height="92" fill="#fff"/><path d="M58 94 160 40l102 54z" fill="#e4572e"/><rect x="146" y="130" width="30" height="52" fill="#0f5257"/><rect x="86" y="112" width="34" height="28" fill="#cfe5e1"/><rect x="200" y="112" width="34" height="28" fill="#cfe5e1"/></svg>',
+   apt:'<svg viewBox="0 0 320 240" aria-hidden="true"><rect width="320" height="240" fill="#e3efed"/><rect y="190" width="320" height="50" fill="#9ccfc4"/><rect x="100" y="34" width="120" height="158" fill="#fff"/><g fill="#cfe5e1"><rect x="114" y="48" width="24" height="20"/><rect x="148" y="48" width="24" height="20"/><rect x="182" y="48" width="24" height="20"/><rect x="114" y="82" width="24" height="20"/><rect x="148" y="82" width="24" height="20"/><rect x="182" y="82" width="24" height="20"/><rect x="114" y="116" width="24" height="20"/><rect x="148" y="116" width="24" height="20"/><rect x="182" y="116" width="24" height="20"/></g><rect x="148" y="156" width="24" height="36" fill="#0f5257"/></svg>',
+   shop:'<svg viewBox="0 0 320 240" aria-hidden="true"><rect width="320" height="240" fill="#e3efed"/><rect y="190" width="320" height="50" fill="#9ccfc4"/><rect x="60" y="70" width="200" height="122" fill="#fff"/><path d="M52 74h216l-14 -34H66z" fill="#e4572e"/><rect x="80" y="110" width="70" height="82" fill="#cfe5e1"/><rect x="170" y="110" width="70" height="82" fill="#cfe5e1"/><rect x="152" y="136" width="16" height="56" fill="#0f5257"/></svg>',
+   land:'<svg viewBox="0 0 320 240" aria-hidden="true"><rect width="320" height="240" fill="#d8ecd0"/><path d="M50 190 110 80h170l-34 110z" fill="#9ccfc4" stroke="#0f5257" stroke-width="4" stroke-dasharray="10 8"/><circle cx="64" cy="52" r="18" fill="#e4572e"/></svg>'
+  };
+  ART.other=ART.apt;ART.ind=ART.shop;
+  var type='all', range='all', rail=document.getElementById('rail'), ov=document.getElementById('ov'), sheet=document.getElementById('sheet'), lastFocus=null;
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]});}
+  function money(n){return n.toLocaleString('zh-TW');}
+  function pingText(x){return /^土地/.test(x.g)?x.g.replace('土地','土地 ')+' 坪':'建物 '+x.g.replace('（總建）',' 坪（總建）').replace(/^([\d.]+)$/,'$1 坪');}
+  function photo(x){return x.img?'<img src="'+x.img+'" alt="'+esc(x.n)+'" loading="lazy">':ART[x.t];}
+  function priceHtml(x,big){var h=money(x.p)+' <small>萬</small>';if(x.o){h+='<s>'+money(x.o)+'</s><em>降 '+(x.o-x.p)+' 萬</em>';}return h;}
+  function inRange(p){if(range==='all')return true;var r=range.split('-');return p>=+r[0]&&p<+r[1];}
+  function render(){
+    var list=D.filter(function(x){return(type==='all'||x.t===type)&&inRange(x.p);});
+    document.getElementById('cnt').textContent='共 '+list.length+' 件';
+    if(!list.length){rail.innerHTML='<p class="empty">這個條件目前沒有物件，換個條件看看，或直接打電話問我。</p>';return;}
+    rail.innerHTML=list.map(function(x){
+      var sub=[x.a,pingText(x),x.l,x.f].filter(Boolean).join('｜');
+      return '<button class="lc" type="button" data-i="'+x.i+'"><span class="ph">'+photo(x)+'</span><span class="bd"><span class="tg">'+TN[x.t]+'</span><h3>'+esc(x.n)+'</h3><span class="pr">'+priceHtml(x)+'</span><p class="sp">'+esc(sub)+'</p><span class="mr">看簡介 ›</span></span></button>';
+    }).join('');
+    rail.scrollTo({left:0});
+  }
+  function chips(){
+    var box=document.getElementById('tchips');
+    box.innerHTML=TYPES.map(function(t){return '<button class="chip" type="button" data-t="'+t[0]+'" aria-pressed="'+(t[0]===type)+'">'+t[1]+'</button>';}).join('');
+  }
+  document.getElementById('tchips').addEventListener('click',function(e){var b=e.target.closest('[data-t]');if(!b)return;type=b.dataset.t;chips();render();});
+  document.getElementById('flt-price').addEventListener('change',function(e){range=e.target.value;render();});
+  function scrollRail(dir){rail.scrollBy({left:dir*Math.min(rail.clientWidth*0.8,600),behavior:'smooth'});}
+  document.getElementById('rl').addEventListener('click',function(){scrollRail(-1);});
+  document.getElementById('rr').addEventListener('click',function(){scrollRail(1);});
+  rail.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){scrollRail(1);e.preventDefault();}if(e.key==='ArrowLeft'){scrollRail(-1);e.preventDefault();}});
+  function openSheet(x){
+    lastFocus=document.activeElement;
+    var desc=x.d||('位於'+(x.a||'南投')+'，'+(x.l?x.l+'，':'')+pingText(x)+(x.f?'，'+x.f:'')+'。更多細節與現場實況，歡迎來電或加 LINE 詢問。');
+    var rows=[['總價',money(x.p)+' 萬'],['類型',TN[x.t]],['坪數',pingText(x)]];
+    if(x.l)rows.push(['格局',x.l]);if(x.f)rows.push(['樓層',x.f]);if(x.a)rows.push(['位置',x.a]);
+    sheet.innerHTML='<button class="x" type="button" id="sx" aria-label="關閉">×</button><div class="ph">'+photo(x)+'</div><div class="bd"><h3>'+esc(x.n)+'</h3><div class="pr">'+priceHtml(x)+'</div><dl>'+rows.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>';}).join('')+'</dl><p class="ds">'+esc(desc)+'</p><div class="acts"><a class="btn hot" href="tel:0933419819">撥打電話</a><a class="btn primary" href="'+LINE+'" target="_blank" rel="noopener">LINE 預約看屋</a><button class="btn" type="button" id="scp">複製詢問</button></div><p class="nt" id="snt">'+(x.img?'':'實景照片歡迎來電索取。')+'價格與狀態以現場為準。</p></div>';
+    ov.classList.add('on');document.body.style.overflow='hidden';
+    document.getElementById('sx').focus();
+    document.getElementById('sx').onclick=closeSheet;
+    document.getElementById('scp').onclick=function(){var t='曉盈您好，我想詢問「'+x.n+'」（'+money(x.p)+' 萬），請與我聯絡。';var b=this;
+      (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='已複製';},function(){b.textContent='請直接撥打電話';});};
+  }
+  function closeSheet(){ov.classList.remove('on');document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+  rail.addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(b)openSheet(D[+b.dataset.i]);});
+  ov.addEventListener('click',function(e){if(e.target===ov)closeSheet();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('on'))closeSheet();});
+  chips();render();
+})();
+</script>
+
+<style>
+.more{background:var(--soft)}
+.links{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.lk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.lk h3{font-size:19px}
+.lk p{margin:0;color:var(--muted);font-size:15px}
+.lk .btn{margin-top:auto}
+</style>
+<section class="blk more" id="more">
+  <div class="wrap">
+    <h2>更多物件</h2>
+    <p class="sub">想看更多，從下面兩個入口瀏覽。看到喜歡的，記下編號或網址傳給我。</p>
+    <div class="links">
+      <div class="lk">
+        <h3>LINE 問物件</h3>
+        <p>告訴我預算和區域，我把符合的物件整理給你，也能預約看屋。</p>
+        <a class="btn primary" href="https://lin.ee/EuOuD2A" target="_blank" rel="noopener">加李曉盈 LINE</a>
+      </div>
+      <div class="lk">
+        <h3>臉書物件社團</h3>
+        <p>我在社團分享最新物件和市場消息，加入就能第一時間看到。</p>
+        <a class="btn primary" href="https://www.facebook.com/share/g/1EeTtNWwW2/?mibextid=wwXIfr" target="_blank" rel="noopener">前往臉書社團</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.svc{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.svc div{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:10px;padding:16px}
+.svc h3{font-size:18px;margin-bottom:4px}
+.svc p{margin:0;font-size:15px;color:var(--muted)}
+</style>
+<section class="blk" id="service">
+  <div class="wrap">
+    <h2>我能幫你什麼</h2>
+    <p class="sub">不管買或賣，先把底細問清楚再決定。</p>
+    <div class="svc">
+      <div><h3>賣屋委託</h3><p>參考附近成交行情估價，說明合理的開價和出售時程。</p></div>
+      <div><h3>買屋找房</h3><p>先聊預算和生活圈，再挑符合的物件帶你看，並說明每間的優缺點。</p></div>
+      <div><h3>貸款與稅費</h3><p>協助試算月付金，並說明交易時要準備的稅費。</p></div>
+      <div><h3>土地與店面</h3><p>農地、建地、店面等類型，可以先問我是否能買賣或使用。</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.calc{background:var(--soft)}
+.cbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+label{display:block;font-size:14px;font-weight:500;color:var(--muted);margin-bottom:4px}
+input,select,textarea{width:100%;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:16px var(--body)}
+.fields{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.fields .full{grid-column:1/-1}
+.res{background:var(--brand);color:var(--brand-ink);border-radius:12px;padding:20px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.res .big{font:700 34px var(--body);font-variant-numeric:tabular-nums}
+.res small{opacity:.85}
+</style>
+<section class="blk calc" id="calc">
+  <div class="wrap">
+    <h2>房貸月付金試算</h2>
+    <p class="sub">本息平均攤還，數字僅供參考，實際以銀行核貸為準。</p>
+    <div class="cbox">
+      <div class="fields">
+        <div class="full"><label for="price">房屋總價（萬元）</label><input id="price" type="number" inputmode="decimal" value="1200" min="0"></div>
+        <div><label for="ltv">貸款成數（%）</label><input id="ltv" type="number" inputmode="decimal" value="75" min="0" max="100"></div>
+        <div><label for="rate">年利率（%）</label><input id="rate" type="number" inputmode="decimal" value="2.5" step="0.01" min="0"></div>
+        <div><label for="years">貸款年限（年）</label><input id="years" type="number" inputmode="numeric" value="30" min="1" max="40"></div>
+        <div><label for="grace">寬限期（年）</label><input id="grace" type="number" inputmode="numeric" value="0" min="0"></div>
+      </div>
+      <div class="res" aria-live="polite">
+        <small>貸款金額 <span id="r-loan">-</span> 萬元</small>
+        <small id="r-label">每月應繳</small>
+        <div class="big" id="r-pay">-</div>
+        <small id="r-after"></small>
+        <small id="r-down">自備款約 - 萬元</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.contact h3{font-size:20px;margin-bottom:8px}
+.contact .tel{font:700 26px var(--body);letter-spacing:.5px}
+.contact p{margin:4px 0;color:var(--muted)}
+form{display:grid;gap:12px}
+.msg{font-size:14px;color:var(--brand);min-height:1.4em;margin:0}
+</style>
+<section class="blk contact" id="contact">
+  <div class="wrap">
+    <h2>聯絡我</h2>
+    <p class="sub">想買、想賣、想問行情，直接打電話最快。</p>
+    <div class="box">
+      <div>
+        <h3>房產顧問 李曉盈</h3>
+        <div class="tel">0933-419819</div>
+        <p>永慶不動產草屯幸福加盟店</p>
+        <p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn hot" href="tel:0933419819">撥打電話</a><a class="btn primary" href="https://lin.ee/EuOuD2A" target="_blank" rel="noopener">加 LINE</a></p>
+      </div>
+      <form id="form" novalidate>
+        <div><label for="f-name">姓名</label><input id="f-name" type="text" autocomplete="name"></div>
+        <div><label for="f-phone">聯絡電話</label><input id="f-phone" type="tel" autocomplete="tel"></div>
+        <div><label for="f-need">需求</label>
+          <select id="f-need"><option>我想買房</option><option>我想賣房</option><option>想了解房貸或稅費</option><option>土地或店面</option><option>其他</option></select></div>
+        <div><label for="f-note">想問的事</label><textarea id="f-note" rows="3"></textarea></div>
+        <button class="btn primary" type="submit">複製內容，傳給李曉盈</button>
+        <p class="msg" id="f-msg"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:26px 0 20px;font-size:14px;color:var(--muted)}
+footer p{margin:2px 0}
+footer b{color:var(--ink)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px}
+.bar .btn{flex:1;min-height:48px;padding:0 8px}
+</style>
+<footer>
+  <div class="wrap">
+    <p><b>全長鴻不動產有限公司</b>　永慶不動產草屯幸福加盟店</p>
+    <p>房產顧問：李曉盈　0933-419819</p>
+    <p>經紀人（112）投縣字第00253號</p>
+    <p>營業員 李曉盈（101）登字第213472號</p>
+    <p>營業員 李明杰（109）登字第379220號</p>
+  </div>
+</footer>
+
+<div class="bar">
+  <a class="btn hot" href="tel:0933419819">撥打電話</a>
+  <a class="btn primary" href="https://lin.ee/EuOuD2A" target="_blank" rel="noopener">加 LINE</a>
+  <a class="btn" href="#picks">找房子</a>
+</div>
+
+<script>
+const PHONE = "0933-419819";
+// 示意物件：請替換成實際物件資料與連結
+const listings = [
+  {t:"南投全新角間大地坪別墅", p:"2,388", old:"2,480", cut:"降價 92 萬",
+   tags:["土地 50.8 坪","建物 77 坪","角間三面採光","7.5 米大面寬","4 套房","雙車位","一樓孝親房"],
+   img:"listing1.jpg",
+   desc:"全新別墅，角間設計三面採光。一樓規劃孝親房，長輩不用爬樓梯也住得舒適。"},
+  {t:"英倫天琴 頂樓視野 3 房平車", p:"1,150",
+   tags:["獨家專任","南投市文化路","頂樓視野戶","3 房 2 廳 2 衛","建物 44.35 坪","約 1.7 年輕屋齡","附平面車位","全新日立冷氣 4 台"],
+   img:"listing2.jpg",
+   desc:"頂樓高樓層，視野開闊，格局方正、採光通風佳。精美廚具，拎包即可入住。"}
+];
+const art = {
+  home:'<svg viewBox="0 0 320 150" aria-hidden="true"><rect y="112" width="320" height="38" fill="#9ccfc4"/><rect x="90" y="52" width="140" height="64" fill="#fff"/><path d="M78 56 160 14l82 42z" fill="#e4572e"/><rect x="146" y="84" width="28" height="32" fill="#0f5257"/><rect x="104" y="68" width="26" height="22" fill="#cfe5e1"/><rect x="190" y="68" width="26" height="22" fill="#cfe5e1"/></svg>',
+  tower:'<svg viewBox="0 0 320 150" aria-hidden="true"><rect y="120" width="320" height="30" fill="#9ccfc4"/><rect x="110" y="20" width="100" height="100" fill="#fff"/><g fill="#cfe5e1"><rect x="122" y="32" width="20" height="16"/><rect x="150" y="32" width="20" height="16"/><rect x="178" y="32" width="20" height="16"/><rect x="122" y="58" width="20" height="16"/><rect x="150" y="58" width="20" height="16"/><rect x="178" y="58" width="20" height="16"/></g><rect x="150" y="92" width="22" height="28" fill="#0f5257"/><rect x="40" y="70" width="60" height="50" fill="#e4572e" opacity=".85"/></svg>',
+  land:'<svg viewBox="0 0 320 150" aria-hidden="true"><rect width="320" height="150" fill="#d8ecd0"/><path d="M40 120 120 50h160l-30 70z" fill="#9ccfc4" stroke="#0f5257" stroke-width="3" stroke-dasharray="8 6"/><circle cx="60" cy="40" r="16" fill="#e4572e"/></svg>'
+};
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cards = document.getElementById('cards');
+cards.innerHTML = listings.map((x,i) => `
+  <article class="card feat">${x.img?`<img src="${x.img}" alt="${esc(x.t)}">`:art[x.d]}
+    <div class="in">
+      <h3>${esc(x.t)}</h3>
+      <div class="price">${esc(x.p)} <small>萬元</small>${x.old?` <s>${esc(x.old)}</s> <em>${esc(x.cut)}</em>`:''}</div>
+      <p class="desc">${esc(x.desc)}</p>
+      <ul>${x.tags.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>
+      <div class="row">
+        <a class="btn hot" href="tel:0933419819">電話詢問</a>
+        <button class="btn" type="button" data-i="${i}">複製詢問</button>
+      </div>
+    </div>
+  </article>`).join('');
+cards.addEventListener('click', async e => {
+  const b = e.target.closest('button[data-i]'); if(!b) return;
+  const x = listings[+b.dataset.i];
+  const text = `曉盈您好，我想詢問「${x.t}」（${x.p} 萬），請與我聯絡。`;
+  try { await navigator.clipboard.writeText(text); b.textContent = '已複製'; }
+  catch { b.textContent = '請手動撥打'; }
+  setTimeout(()=>b.textContent='複製詢問', 1800);
+});
+
+// 房貸試算
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString('zh-TW');
+function calc(){
+  const price = +$('price').value || 0, ltv = +$('ltv').value || 0;
+  const rate = (+$('rate').value || 0)/100, yrs = Math.max(1, +$('years').value || 1);
+  const grace = Math.min(Math.max(0, +$('grace').value || 0), yrs - 0);
+  const loan = price*10000*ltv/100;
+  $('r-loan').textContent = fmt(loan/10000);
+  $('r-down').textContent = '自備款約 ' + fmt(price*(100-ltv)/100) + ' 萬元';
+  const r = rate/12;
+  const pay = (n) => r===0 ? loan/n : loan*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+  if(grace>=yrs){ $('r-pay').textContent='-'; $('r-after').textContent='寬限期需小於貸款年限'; return; }
+  const n = (yrs-grace)*12;
+  if(grace>0){
+    $('r-label').textContent = '寬限期內每月（只繳利息）';
+    $('r-pay').textContent = fmt(loan*r) + ' 元';
+    $('r-after').textContent = '寬限期後每月 ' + fmt(pay(n)) + ' 元';
+  } else {
+    $('r-label').textContent = '每月應繳';
+    $('r-pay').textContent = fmt(pay(n)) + ' 元';
+    $('r-after').textContent = '總利息約 ' + fmt((pay(n)*n-loan)/10000) + ' 萬元';
+  }
+}
+['price','ltv','rate','years','grace'].forEach(id => $(id).addEventListener('input', calc));
+calc();
+
+// 聯絡表單：複製內容
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const text = `【房產諮詢】\n姓名：${$('f-name').value}\n電話：${$('f-phone').value}\n需求：${$('f-need').value}\n內容：${$('f-note').value}`;
+  try { await navigator.clipboard.writeText(text); $('f-msg').textContent = '已複製。請貼到訊息傳給李曉盈，或直接撥打 ' + PHONE + '。'; }
+  catch { $('f-msg').textContent = '無法自動複製，請直接撥打 ' + PHONE + '。'; }
+});
+</script>
+
+</body>
+</html>
