@@ -61,28 +61,42 @@ a{color:inherit}
 .hero p{max-width:34em;color:var(--muted);margin:0 0 20px}
 .hero .acts{display:flex;flex-wrap:wrap;gap:10px}
 .hgrid{display:grid;gap:22px;align-items:center;grid-template-columns:1fr}
-.stage{position:relative;width:100%;max-width:400px;aspect-ratio:10/9;justify-self:center;isolation:isolate}
-.arch{position:absolute;left:23%;right:23%;top:4%;bottom:5%;border-radius:999px 999px 14px 14px;background:radial-gradient(circle at 50% 32%,#4f9c98,#0f5257 72%);box-shadow:0 0 0 5px var(--card),0 0 0 6.5px #c9a35a}
-.ring{position:absolute;left:12%;right:12%;top:57%;height:24%;border:1.5px dashed #c9a35a;border-radius:50%;opacity:.7}
-.stage .me{position:absolute;z-index:50;left:50%;bottom:5%;height:88%;width:auto;transform:translateX(-50%);filter:none}
-.isle{position:absolute;left:50%;top:69%;width:24%;margin:-13% 0 0 -12%;will-change:transform}
-.isle svg{display:block;width:100%;height:auto;overflow:visible}
-.isle b{position:absolute;left:50%;top:-15px;transform:translateX(-50%);white-space:nowrap;font-size:14px;line-height:1;padding:5px 10px;border-radius:7px;background:#0f5257;color:#fff;border:1.5px solid #fff}
-@media (min-width:700px){.hgrid{grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:36px}}
+@media (min-width:700px){.hgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}}
 .areas{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .areas span{font-size:14px;padding:3px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
 .num{margin-top:14px;font-size:15px;color:var(--muted)}
 .num b{color:var(--ink);font-size:18px;letter-spacing:.5px}
+/* 首頁太空區：固定深色，不跟著日夜模式變 */
+.hero{--bg:#070b1f;--card:#141b3d;--ink:#f4f6ff;--muted:#b9c2e6;--line:#36407a;--brand:#8fd3ff;--brand-ink:#07122b;--soft:#141b3d;
+  position:relative;overflow:hidden;isolation:isolate;color:var(--ink);background:linear-gradient(165deg,#070b1f 0%,#17164a 45%,#0a1738 100%);padding-top:14px}
+#sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.stage{position:relative;width:100%;max-width:480px;aspect-ratio:1;justify-self:center;isolation:isolate}
+.gal{position:absolute;inset:-14% -22%;transform:rotate(-16deg) scaleY(.72)}
+.gal canvas{display:block;width:100%;height:100%;animation:spin 200s linear infinite}
+@keyframes spin{to{transform:rotate(-360deg)}}
+.orb{position:absolute;left:-25%;top:0;width:150%;height:100%;pointer-events:none}
+#orbB{z-index:1}#orbF{z-index:51}
+.stage .me{position:absolute;z-index:50;left:50%;bottom:0;height:94%;width:auto;transform:translateX(-50%);-webkit-mask:linear-gradient(#000 86%,transparent);mask:linear-gradient(#000 86%,transparent)}
+.pl{position:absolute;left:50%;top:64%;will-change:transform}
+.pl svg{display:block;width:100%;height:auto;overflow:visible}
+.pl b{position:absolute;left:50%;bottom:calc(100% + 3px);transform:translateX(-50%);white-space:nowrap;font-size:14px;line-height:1;padding:5px 9px;border-radius:99px;background:#0b1230;color:#fff;border:1px solid #e7c67a}
 </style>
 <section class="hero" id="top">
+  <canvas id="sky"></canvas>
   <div class="wrap hgrid">
    <div class="stage" id="stage">
-    <div class="arch"></div><div class="ring"></div>
+    <div class="gal"><canvas id="gal" width="900" height="900"></canvas></div>
+    <canvas class="orb" id="orbB"></canvas>
     <img class="me" src="portrait-cut.webp" width="299" height="689" alt="房產顧問李曉盈">
-    <div class="isle"><svg viewBox="0 0 100 112" aria-hidden="true"><path d="M8 62Q14 84 34 92Q48 112 60 100Q84 96 92 62Z" fill="#8a6142"/><path d="M50 66Q56 88 48 106Q58 110 62 99Q84 95 92 62Z" fill="#6d4a31"/><ellipse cx="50" cy="61" rx="43" ry="14" fill="#5f9e4a"/><ellipse cx="47" cy="59" rx="38" ry="11" fill="#7dbb5c"/><path d="M28 38h32v24H28z" fill="#fff6e6"/><path d="M60 38l14-3v23l-14 4z" fill="#e3d2b4"/><path d="M22 40L42 20l12 0 24 16-17 4z" fill="#a8452b"/><path d="M22 40L42 20l19 20z" fill="#cf6040"/><path d="M39 47h9v15h-9z" fill="#7a4a2c"/><path d="M31 44h6v7h-6zM51 44h6v7h-6zM64 43l6-1v7l-6 1z" fill="#7cc0cf"/><g transform="translate(18 62) scale(0.9)"><path d="M-1.5 0h3v-8h-3z" fill="#6d4a31"/><circle cy="-13" r="8" fill="#3c7d3f"/><circle cx="-2" cy="-15" r="5" fill="#559a4c"/></g><g transform="translate(82 62) scale(0.7)"><path d="M-1.5 0h3v-8h-3z" fill="#6d4a31"/><circle cy="-13" r="8" fill="#3c7d3f"/><circle cx="-2" cy="-15" r="5" fill="#559a4c"/></g></svg><b>草屯</b></div>
-    <div class="isle"><svg viewBox="0 0 100 112" aria-hidden="true"><path d="M8 62Q14 84 34 92Q48 112 60 100Q84 96 92 62Z" fill="#8a6142"/><path d="M50 66Q56 88 48 106Q58 110 62 99Q84 95 92 62Z" fill="#6d4a31"/><ellipse cx="50" cy="61" rx="43" ry="14" fill="#5f9e4a"/><ellipse cx="47" cy="59" rx="38" ry="11" fill="#7dbb5c"/><path d="M12 60L36 20l24 40z" fill="#4c8a78"/><path d="M36 20l24 40H42z" fill="#36705f"/><path d="M40 61L64 30l22 31z" fill="#6aa892"/><path d="M64 30l22 31H66z" fill="#4c8a78"/><path d="M36 20l-7 12 6-2 4 4 4-3z" fill="#fff"/><path d="M30 64q18-7 40 0-20 6-40 0z" fill="#7fcbdc"/><g transform="translate(22 66) scale(0.7)"><path d="M-1.5 0h3v-8h-3z" fill="#6d4a31"/><circle cy="-13" r="8" fill="#3c7d3f"/><circle cx="-2" cy="-15" r="5" fill="#559a4c"/></g><g transform="translate(79 66) scale(0.7)"><path d="M-1.5 0h3v-8h-3z" fill="#6d4a31"/><circle cy="-13" r="8" fill="#3c7d3f"/><circle cx="-2" cy="-15" r="5" fill="#559a4c"/></g></svg><b>南投</b></div>
-    <div class="isle"><svg viewBox="0 0 100 112" aria-hidden="true"><path d="M8 62Q14 84 34 92Q48 112 60 100Q84 96 92 62Z" fill="#8a6142"/><path d="M50 66Q56 88 48 106Q58 110 62 99Q84 95 92 62Z" fill="#6d4a31"/><ellipse cx="50" cy="61" rx="43" ry="14" fill="#5f9e4a"/><ellipse cx="47" cy="59" rx="38" ry="11" fill="#7dbb5c"/><path d="M18 58l28-9 14 5-28 11z" fill="#e2c04f"/><path d="M49 48l12-3 22 9-11 5z" fill="#a9d06a"/><path d="M36 67l27-11 13 5-20 9z" fill="#c98f4a"/><path d="M24 59l27-9M30 62l27-9" stroke="#b8952f" stroke-width="1.5"/><path d="M45 66l25-8M51 68l22-7" stroke="#99652c" stroke-width="1.5"/><path d="M48 24h2.5v32H48z" fill="#6d4a31"/><path d="M50 24l22 7-22 8z" fill="#e4572e"/></svg><b>土地</b></div>
-    <div class="isle"><svg viewBox="0 0 100 112" aria-hidden="true"><path d="M8 62Q14 84 34 92Q48 112 60 100Q84 96 92 62Z" fill="#8a6142"/><path d="M50 66Q56 88 48 106Q58 110 62 99Q84 95 92 62Z" fill="#6d4a31"/><ellipse cx="50" cy="61" rx="43" ry="14" fill="#5f9e4a"/><ellipse cx="47" cy="59" rx="38" ry="11" fill="#7dbb5c"/><path d="M24 28h40v35H24z" fill="#fff6e6"/><path d="M64 28l12-3v33l-12 5z" fill="#dcc9a9"/><path d="M22 22h43v8H22z" fill="#0f5257"/><path d="M65 22l12-3v8l-12 3z" fill="#0a3c40"/><path d="M28 45h15v11H28z" fill="#7cc0cf"/><path d="M48 43h11v20H48z" fill="#7a4a2c"/><path d="M22 33h44l3 9H19z" fill="#fff"/><path d="M22 33h7l-2 9h-8zM37 33h7v9h-8zM52 33h7l2 9h-8z" fill="#e4572e"/><g transform="translate(84 62) scale(0.7)"><path d="M-1.5 0h3v-8h-3z" fill="#6d4a31"/><circle cy="-13" r="8" fill="#3c7d3f"/><circle cx="-2" cy="-15" r="5" fill="#559a4c"/></g></svg><b>店面</b></div>
+    <canvas class="orb" id="orbF"></canvas>
+    <div class="pl" data-o="0.215,0.045,11,0.1"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="gme" cx=".34" cy=".3" r=".78"><stop stop-color="#e8e2da"/><stop offset=".5" stop-color="#a79d92"/><stop offset="1" stop-color="#5d554e"/></radialGradient><radialGradient id="sme" cx=".34" cy=".3" r=".8"><stop offset=".45" stop-color="#050818" stop-opacity="0"/><stop offset="1" stop-color="#050818" stop-opacity=".78"/></radialGradient><clipPath id="cme"><circle cx="50" cy="50" r="48"/></clipPath></defs><g clip-path="url(#cme)"><path d="M0 0h100v100H0z" fill="url(#gme)"/><circle cx="36" cy="60" r="9" fill="#857b70"/><circle cx="62" cy="38" r="7" fill="#857b70"/><circle cx="60" cy="70" r="5" fill="#857b70"/><path d="M0 0h100v100H0z" fill="url(#sme)"/></g></svg></div>
+    <div class="pl" data-o="0.27,0.105,26,0.62"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="gve" cx=".34" cy=".3" r=".78"><stop stop-color="#fff3cf"/><stop offset=".5" stop-color="#eebf6b"/><stop offset="1" stop-color="#a8662a"/></radialGradient><radialGradient id="sve" cx=".34" cy=".3" r=".8"><stop offset=".45" stop-color="#050818" stop-opacity="0"/><stop offset="1" stop-color="#050818" stop-opacity=".78"/></radialGradient><clipPath id="cve"><circle cx="50" cy="50" r="48"/></clipPath></defs><g clip-path="url(#cve)"><path d="M0 0h100v100H0z" fill="url(#gve)"/><g transform="rotate(-12 50 50)"><path d="M-10 20q30 8 60 0t60 0v8q-30 -8 -60 0t-60 0z" fill="#fff0c4" opacity="0.55"/><path d="M-10 40q30 -9 60 0t60 0v10q-30 9 -60 0t-60 0z" fill="#c98538" opacity="0.4"/><path d="M-10 60q30 8 60 0t60 0v8q-30 -8 -60 0t-60 0z" fill="#fff0c4" opacity="0.45"/><path d="M-10 76q30 -6 60 0t60 0v8q-30 6 -60 0t-60 0z" fill="#b87230" opacity="0.45"/></g><path d="M0 0h100v100H0z" fill="url(#sve)"/></g></svg><b>店面</b></div>
+    <div class="pl" data-o="0.32,0.085,19,0.45"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="gea" cx=".34" cy=".3" r=".78"><stop stop-color="#8fd6ff"/><stop offset=".5" stop-color="#2f7fd6"/><stop offset="1" stop-color="#123a86"/></radialGradient><radialGradient id="sea" cx=".34" cy=".3" r=".8"><stop offset=".45" stop-color="#050818" stop-opacity="0"/><stop offset="1" stop-color="#050818" stop-opacity=".78"/></radialGradient><clipPath id="cea"><circle cx="50" cy="50" r="48"/></clipPath></defs><g clip-path="url(#cea)"><path d="M0 0h100v100H0z" fill="url(#gea)"/><path d="M18 26q18-16 32-8 4 12-10 16-4 14-14 12-12-6-8-20zM44 52q16-6 22 6 0 16-12 28-10-4-10-16-8-8 0-18zM70 20q18 4 24 22-10 10-20 2-10-10-4-24z" fill="#4fae5b"/><path d="M8 44q26-8 44 0M40 82q20-8 46-4M46 12q18-2 30 6" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".75"/><path d="M0 0h100v100H0z" fill="url(#sea)"/></g></svg></div>
+    <div class="pl" data-o="0.365,0.115,26,0.12"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="gma" cx=".34" cy=".3" r=".78"><stop stop-color="#ffb287"/><stop offset=".5" stop-color="#d9572f"/><stop offset="1" stop-color="#7a2413"/></radialGradient><radialGradient id="sma" cx=".34" cy=".3" r=".8"><stop offset=".45" stop-color="#050818" stop-opacity="0"/><stop offset="1" stop-color="#050818" stop-opacity=".78"/></radialGradient><clipPath id="cma"><circle cx="50" cy="50" r="48"/></clipPath></defs><g clip-path="url(#cma)"><path d="M0 0h100v100H0z" fill="url(#gma)"/><path d="M10 50q20-14 36-4 14 8 34-2 8 10-8 16-24 8-38 0-16-2-24-10z" fill="#9c3519" opacity=".7"/><circle cx="66" cy="30" r="7" fill="#b3441f"/><circle cx="34" cy="74" r="6" fill="#b3441f"/><path d="M34 4q16 8 32 0v-6H34z" fill="#fff" opacity=".9"/><path d="M0 0h100v100H0z" fill="url(#sma)"/></g></svg><b>草屯</b></div>
+    <div class="pl" data-o="0.41,0.19,26,0.87"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="gju" cx=".34" cy=".3" r=".78"><stop stop-color="#fff0d8"/><stop offset=".5" stop-color="#dfb48a"/><stop offset="1" stop-color="#8a5a3c"/></radialGradient><radialGradient id="sju" cx=".34" cy=".3" r=".8"><stop offset=".45" stop-color="#050818" stop-opacity="0"/><stop offset="1" stop-color="#050818" stop-opacity=".78"/></radialGradient><clipPath id="cju"><circle cx="50" cy="50" r="48"/></clipPath></defs><g clip-path="url(#cju)"><path d="M0 0h100v100H0z" fill="url(#gju)"/><g transform="rotate(-12 50 50)"><path d="M-10 12q30 4 60 0t60 0v9q-30 -4 -60 0t-60 0z" fill="#b9794f" opacity="0.75"/><path d="M-10 29q30 -5 60 0t60 0v6q-30 5 -60 0t-60 0z" fill="#fff4e0" opacity="0.8"/><path d="M-10 39q30 5 60 0t60 0v12q-30 -5 -60 0t-60 0z" fill="#a9603a" opacity="0.8"/><path d="M-10 57q30 -4 60 0t60 0v7q-30 4 -60 0t-60 0z" fill="#fff4e0" opacity="0.75"/><path d="M-10 68q30 4 60 0t60 0v9q-30 -4 -60 0t-60 0z" fill="#bd8055" opacity="0.75"/><path d="M-10 84q30 3 60 0t60 0v8q-30 -3 -60 0t-60 0z" fill="#94593a" opacity="0.6"/></g><ellipse cx="66" cy="62" rx="12" ry="7.5" fill="#c8452b" stroke="#f3d3b0" stroke-width="2"/><path d="M0 0h100v100H0z" fill="url(#sju)"/></g></svg><b>南投</b></div>
+    <div class="pl" data-o="0.44,0.125,26,0.37"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="gsa" cx=".34" cy=".3" r=".78"><stop stop-color="#fff2cf"/><stop offset=".5" stop-color="#e3c283"/><stop offset="1" stop-color="#8d6a3a"/></radialGradient><radialGradient id="ssa" cx=".34" cy=".3" r=".8"><stop offset=".45" stop-color="#050818" stop-opacity="0"/><stop offset="1" stop-color="#050818" stop-opacity=".78"/></radialGradient><clipPath id="csa"><circle cx="50" cy="50" r="48"/></clipPath></defs><g transform="rotate(-18 50 50)" fill="none"><path d="M-22 50A72 19.4 0 0 1 122 50" stroke="#d9bd86" stroke-width="9"/><path d="M-15 50A65 17.6 0 0 1 115 50" stroke="#f6e3b8" stroke-width="3"/><path d="M-31 50A81 21.9 0 0 1 131 50" stroke="#a98a5a" stroke-width="3"/></g><g clip-path="url(#csa)"><path d="M0 0h100v100H0z" fill="url(#gsa)"/><g transform="rotate(-12 50 50)"><path d="M-10 24q30 3 60 0t60 0v7q-30 -3 -60 0t-60 0z" fill="#c79d5c" opacity="0.6"/><path d="M-10 44q30 -3 60 0t60 0v8q-30 3 -60 0t-60 0z" fill="#fff3d4" opacity="0.5"/><path d="M-10 62q30 3 60 0t60 0v8q-30 -3 -60 0t-60 0z" fill="#b88b4c" opacity="0.6"/></g><path d="M0 0h100v100H0z" fill="url(#ssa)"/></g><g transform="rotate(-18 50 50)" fill="none"><path d="M-22 50A72 19.4 0 0 0 122 50" stroke="#d9bd86" stroke-width="9"/><path d="M-15 50A65 17.6 0 0 0 115 50" stroke="#f6e3b8" stroke-width="3"/><path d="M-31 50A81 21.9 0 0 0 131 50" stroke="#a98a5a" stroke-width="3"/></g></svg><b>土地</b></div>
+    <div class="pl" data-o="0.48,0.065,37,0.7"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="gur" cx=".34" cy=".3" r=".78"><stop stop-color="#e2ffff"/><stop offset=".5" stop-color="#8ad9de"/><stop offset="1" stop-color="#3a7f95"/></radialGradient><radialGradient id="sur" cx=".34" cy=".3" r=".8"><stop offset=".45" stop-color="#050818" stop-opacity="0"/><stop offset="1" stop-color="#050818" stop-opacity=".78"/></radialGradient><clipPath id="cur"><circle cx="50" cy="50" r="48"/></clipPath></defs><g clip-path="url(#cur)"><path d="M0 0h100v100H0z" fill="url(#gur)"/><path d="M0 0h100v100H0z" fill="url(#sur)"/></g></svg></div>
+    <div class="pl" data-o="0.515,0.065,46,0.2"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="gne" cx=".34" cy=".3" r=".78"><stop stop-color="#a9c8ff"/><stop offset=".5" stop-color="#3f6be0"/><stop offset="1" stop-color="#1a2a80"/></radialGradient><radialGradient id="sne" cx=".34" cy=".3" r=".8"><stop offset=".45" stop-color="#050818" stop-opacity="0"/><stop offset="1" stop-color="#050818" stop-opacity=".78"/></radialGradient><clipPath id="cne"><circle cx="50" cy="50" r="48"/></clipPath></defs><g clip-path="url(#cne)"><path d="M0 0h100v100H0z" fill="url(#gne)"/><g transform="rotate(-12 50 50)"><path d="M-10 34q30 5 60 0t60 0v6q-30 -5 -60 0t-60 0z" fill="#8db4ff" opacity="0.6"/><path d="M-10 60q30 -5 60 0t60 0v7q-30 5 -60 0t-60 0z" fill="#24409f" opacity="0.6"/></g><path d="M0 0h100v100H0z" fill="url(#sne)"/></g></svg></div>
    </div>
    <div>
     <span class="tag">永慶不動產 草屯幸福加盟店</span>
@@ -99,24 +113,44 @@ a{color:inherit}
   </div>
 </section>
 <script>
-/* 小島繞著人物轉：SECONDS 為轉一圈的秒數 */
+/* 首頁太空動畫：行星沿星軌繞著人物轉。data-o =「軌道半徑, 行星大小, 一圈秒數, 起始位置」 */
 {
-  const SECONDS=16, stage=document.getElementById('stage'), isles=[...stage.querySelectorAll('.isle')];
-  const still=matchMedia('(prefers-reduced-motion:reduce)');
-  let turn=.09, last=0, raf=0, seen=true;
-  const place=()=>{
-    const w=stage.clientWidth;
-    isles.forEach((el,i)=>{
-      const a=(turn+i/isles.length)*2*Math.PI, d=Math.sin(a); /* d：1 最前面、-1 最後面 */
-      const s=.84+.2*d;
-      el.style.transform=`translate(${Math.cos(a)*w*.37}px,${d*w*.105}px) scale(${s})`;
-      el.style.zIndex=Math.round(50+(d>=0?1:-1)+d*40);
-    });
-  };
-  const step=t=>{ if(last) turn=(turn+Math.min(t-last,60)/1000/SECONDS)%1; last=t; place(); raf=requestAnimationFrame(step); };
-  const run=()=>{ cancelAnimationFrame(raf); last=0; place(); if(seen&&!still.matches) raf=requestAnimationFrame(step); };
+  const TAU=2*Math.PI, FLAT=.36, TILT=-.2, CY=.64;
+  const $=id=>document.getElementById(id), stage=$('stage'), sky=$('sky'), back=$('orbB'), front=$('orbF');
+  const still=matchMedia('(prefers-reduced-motion:reduce)'), dpr=Math.min(devicePixelRatio||1,2);
+  const pl=[...stage.querySelectorAll('.pl')].map(el=>{ const [r,s,sec,a]=el.dataset.o.split(',').map(Number); el.style.width=s*100+'%'; return {el,r,s,sec,a}; });
+  const lines=[...pl.map(p=>[p.r,.6,'231,198,122']),...[.24,.295,.343,.388,.426,.46,.498,.545,.575,.61,.645,.68,.72].map((r,i)=>[r,.4-.012*i,i%2?'143,211,255':'205,190,255'])];
+  let seed=7; const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+
+  /* 銀河：兩條旋臂加上明亮核心，只畫一次 */
+  { const c=$('gal').getContext('2d'); c.translate(450,450);
+    const g=c.createRadialGradient(0,0,0,0,0,440);
+    [[0,'rgba(255,236,205,.95)'],[.16,'rgba(236,178,226,.7)'],[.42,'rgba(112,104,230,.42)'],[1,'rgba(40,60,160,0)']].forEach(s=>g.addColorStop(...s));
+    c.fillStyle=g; c.fillRect(-450,-450,900,900);
+    const col=['255,255,255','255,214,236','170,205,255','255,232,190'];
+    for(let i=0;i<5200;i++){ const t=Math.pow(rnd(),.7), r=40+t*385, a=(i%2)*Math.PI+t*6.2+(rnd()+rnd()+rnd()-1.5)*.62, big=rnd()>.985;
+      c.fillStyle=`rgba(${col[i%4]},${(1-t*.75)*(.25+rnd()*.6)})`; c.beginPath(); c.arc(Math.cos(a)*r,Math.sin(a)*r,big?3:.6+rnd()*1.2,0,TAU); c.fill(); } }
+
+  const drawSky=()=>{ const w=sky.clientWidth,h=sky.clientHeight; sky.width=w*dpr; sky.height=h*dpr; const c=sky.getContext('2d'); c.scale(dpr,dpr); seed=11;
+    for(let i=0,n=w*h/1500;i<n;i++){ c.fillStyle=`rgba(255,255,255,${.2+rnd()*.65})`; c.beginPath(); c.arc(rnd()*w,rnd()*h,rnd()>.95?1.6:.4+rnd()*.6,0,TAU); c.fill(); } };
+
+  let W=0, now=0, last=0, raf=0, seen=true;
+  const size=()=>{ W=stage.clientWidth; for(const c of [back,front]){ c.width=W*1.5*dpr; c.height=W*dpr; } drawSky(); draw(); };
+  const draw=()=>{
+    const ctx=[back,front].map(k=>{ const c=k.getContext('2d'); c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,k.width,k.height); c.setTransform(dpr,0,0,dpr,W*.75*dpr,W*CY*dpr); c.rotate(TILT); return c; });
+    for(const [r,o,rgb] of lines) ctx.forEach((c,f)=>{ c.strokeStyle=`rgba(${rgb},${f?o*.8:o})`; c.lineWidth=1; c.beginPath(); c.ellipse(0,0,r*W,r*W*FLAT,0,f?0:Math.PI,f?Math.PI:TAU); c.stroke(); });
+    for(const p of pl){
+      const a=(p.a+now/p.sec)%1*TAU, d=Math.sin(a), x=Math.cos(a)*p.r*W, y=d*p.r*W*FLAT;
+      /* 行星後面的光尾 */
+      for(let i=0;i<26;i++){ const b=a-i*.045, c=ctx[Math.sin(b-.02)>0?1:0]; c.strokeStyle=`rgba(255,240,205,${.85*(1-i/26)})`; c.lineWidth=2.6*(1-i/26)+.4; c.beginPath(); c.ellipse(0,0,p.r*W,p.r*W*FLAT,0,b-.047,b); c.stroke(); }
+      const X=x*Math.cos(TILT)-y*Math.sin(TILT), Y=x*Math.sin(TILT)+y*Math.cos(TILT);
+      p.el.style.transform=`translate(${X}px,${Y}px) translate(-50%,-50%) scale(${.86+.2*d})`;
+      p.el.style.zIndex=d>0?Math.round(52+d*p.r*90):Math.round(40+d*p.r*70);
+    } };
+  const step=t=>{ if(last) now+=Math.min(t-last,60)/1000; last=t; draw(); raf=requestAnimationFrame(step); };
+  const run=()=>{ cancelAnimationFrame(raf); last=0; if(seen&&!still.matches) raf=requestAnimationFrame(step); };
   new IntersectionObserver(e=>{ seen=e[e.length-1].isIntersecting; run(); }).observe(stage); /* 滑走就暫停，省電 */
-  still.addEventListener('change',run); addEventListener('resize',place); run();
+  new ResizeObserver(size).observe(stage.closest('.hero')); still.addEventListener('change',run); size(); run();
 }
 </script>
 
