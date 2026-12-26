@@ -118,30 +118,26 @@ section.blk{padding:38px 0}
 </section>
 
 <style>
-.all .bar2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
-.chips{display:flex;gap:8px;overflow-x:auto;min-width:0;scrollbar-width:none;padding:2px}
+.fbar{display:grid;gap:10px;grid-template-columns:1fr;margin-bottom:12px}
+@media (min-width:700px){.fbar{grid-template-columns:2fr 1fr 1fr 1fr}}
+.chips{display:flex;gap:8px;overflow-x:auto;min-width:0;scrollbar-width:none;padding:2px;margin-bottom:12px}
 .chip{flex:0 0 auto;min-height:40px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 15px var(--body);cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink);font-weight:700}
-.bar2 select{width:auto;min-width:150px}
 .cnt{font-size:14px;color:var(--muted);margin:0 0 10px}
-.rail-wrap{position:relative}
-.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin;outline-offset:2px}
-.lc{flex:0 0 auto;width:min(78vw,290px);min-width:0;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:0;font:inherit;color:inherit;cursor:pointer}
-.lc .ph{aspect-ratio:4/3;background:var(--soft);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.lc .ph img,.lc .ph svg{width:100%;height:100%;object-fit:cover;display:block}
+.lgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.lc{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:0;font:inherit;color:inherit;cursor:pointer}
+.lc .ph{aspect-ratio:4/3;background:var(--soft);overflow:hidden}
+.lc .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .lc .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:5px;flex:1}
 .lc .tg{align-self:flex-start;font-size:12px;font-weight:700;color:var(--brand);background:var(--soft);padding:1px 9px;border-radius:99px}
 .lc h3{font-size:16px;line-height:1.4}
-.lc .pr{font:700 21px var(--body);color:var(--accent);font-variant-numeric:tabular-nums}
-.lc .pr small{font-size:13px;color:var(--muted);font-weight:500}
-.lc .pr s{font-size:13px;color:var(--muted);font-weight:500;margin-left:4px}
-.lc .pr em{font-style:normal;font-size:12px;color:#fff;background:var(--accent);padding:1px 8px;border-radius:99px;margin-left:4px;vertical-align:middle}
+.pr{font:700 21px var(--body);color:var(--accent);font-variant-numeric:tabular-nums}
+.pr small{font-size:13px;color:var(--muted);font-weight:500}
+.pr s{font-size:13px;color:var(--muted);font-weight:500;margin-left:4px}
+.pr em{font-style:normal;font-size:12px;color:#fff;background:var(--accent);padding:1px 8px;border-radius:99px;margin-left:4px;vertical-align:middle}
 .lc .sp{font-size:13px;color:var(--muted);margin:0}
 .lc .mr{font-size:13px;color:var(--brand);font-weight:700;margin-top:auto;padding-top:4px}
-.rbtn{position:absolute;top:36%;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer;display:none}
-.rbtn.l{left:-8px}.rbtn.r{right:-8px}
-@media (hover:hover) and (min-width:760px){.rbtn{display:block}}
-.hint{font-size:13px;color:var(--muted);text-align:center;margin:0}
+.morebtn{display:flex;justify-content:center;margin-top:18px}
 .empty{padding:30px 10px;color:var(--muted)}
 .ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center}
 .ov.on{display:flex}
@@ -149,144 +145,99 @@ section.blk{padding:38px 0}
 @media (min-width:700px){.ov{align-items:center}.sheet{border-radius:18px}}
 .sheet .x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:22px;cursor:pointer;z-index:2}
 .sheet .ph{aspect-ratio:4/3;background:var(--soft)}
-.sheet .ph img,.sheet .ph svg{width:100%;height:100%;object-fit:contain;display:block}
+.sheet .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .sheet .bd{padding:16px 18px 20px;display:flex;flex-direction:column;gap:10px}
 .sheet h3{font-size:21px}
-.sheet .pr{font:700 28px var(--body);color:var(--accent)}
-.sheet .pr small{font-size:15px;color:var(--muted);font-weight:500}
-.sheet .pr s{font-size:15px;color:var(--muted);font-weight:500;margin-left:6px}
-.sheet .pr em{font-style:normal;font-size:13px;color:#fff;background:var(--accent);padding:2px 10px;border-radius:99px;margin-left:6px;vertical-align:middle}
+.sheet .pr{font-size:28px}
 .sheet dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
 .sheet dl div{background:var(--soft);border-radius:10px;padding:8px 12px}
 .sheet dt{font-size:12px;color:var(--muted)}
 .sheet dd{margin:0;font-weight:700}
-.sheet .ds{margin:0;color:var(--muted)}
+.sheet .ds{margin:0;color:var(--muted);white-space:pre-line;font-size:15px}
+.sheet .tags{display:flex;flex-wrap:wrap;gap:6px}
+.sheet .tags span{font-size:12px;background:var(--soft);padding:2px 10px;border-radius:99px}
 .sheet .acts{display:flex;gap:8px;flex-wrap:wrap}
 .sheet .acts .btn{flex:1;min-width:120px}
 .sheet .nt{font-size:12px;color:var(--muted);margin:0}
+.sheet .nt a{color:var(--brand)}
 </style>
 <section class="blk all" id="all">
   <div class="wrap">
     <h2>全部待售物件</h2>
-    <p class="sub">左右滑動看更多，點進去看簡介。價格和狀態可能變動，請來電確認。</p>
-    <div class="bar2">
-      <div class="chips" id="tchips" role="group" aria-label="物件類型"></div>
-      <label for="flt-price" style="margin:0;font-size:14px">總價</label>
-      <select id="flt-price">
-        <option value="all">全部</option><option value="0-500">500 萬以下</option><option value="500-1000">500～1,000 萬</option><option value="1000-2000">1,000～2,000 萬</option><option value="2000-99999">2,000 萬以上</option>
-      </select>
+    <p class="sub">點物件看簡介。價格和狀態可能變動，請來電確認。</p>
+    <div class="chips" id="tchips" role="group" aria-label="物件類型"></div>
+    <div class="fbar">
+      <div><label for="flt-q">搜尋（路名、社區、關鍵字）</label><input id="flt-q" type="search" placeholder="例如：中正路、三房、車位"></div>
+      <div><label for="flt-area">區域</label><select id="flt-area"><option value="all">全部區域</option></select></div>
+      <div><label for="flt-price">總價</label><select id="flt-price">
+        <option value="all">全部</option><option value="0-500">500 萬以下</option><option value="500-1000">500～1,000 萬</option><option value="1000-2000">1,000～2,000 萬</option><option value="2000-9999999">2,000 萬以上</option></select></div>
+      <div><label for="flt-sort">排序</label><select id="flt-sort">
+        <option value="new">最新上架</option><option value="pa">總價低到高</option><option value="pd">總價高到低</option><option value="cut">降價物件優先</option></select></div>
     </div>
     <p class="cnt" id="cnt" aria-live="polite"></p>
-    <div class="rail-wrap">
-      <button class="rbtn l" id="rl" type="button" aria-label="上一頁">‹</button>
-      <div class="rail" id="rail" tabindex="0" aria-label="物件列表，可左右捲動"></div>
-      <button class="rbtn r" id="rr" type="button" aria-label="下一頁">›</button>
-    </div>
-    <p class="hint">← 左右滑動看更多 →</p>
+    <div class="lgrid" id="lgrid"></div>
+    <div class="morebtn"><button class="btn" type="button" id="more-btn">顯示更多物件</button></div>
   </div>
 </section>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="物件簡介"><div class="sheet" id="sheet"></div></div>
+<script src="listings.js"></script>
 <script>
 (function(){
-  var PHONE='0933-419819', LINE='https://lin.ee/EuOuD2A';
-  var TYPES=[['all','全部'],['villa','別墅透天'],['apt','電梯華廈'],['shop','店面店住'],['land','土地農舍']];
-  var TN={villa:'別墅透天',apt:'電梯華廈',shop:'店面店住',land:'土地農舍',other:'精選',ind:'廠房'};
-  // type,title,area,price,oldPrice,ping,layout,floor,img,desc
-  var D=[
-   ['villa','豐境大宅 角間孝親 4 套房雙車別墅','南投市成功東路',2388,2480,'77.26','4房3廳5衛','1~3/3樓','listing1.jpg','全新別墅，角間三面採光。一樓規劃孝親房，長輩不用爬樓梯也住得舒適。'],
-   ['apt','英倫天琴 頂樓視野 3 房平車','南投市文化路',1150,0,'44.35','3房2廳2衛','7/7樓','listing2.jpg','頂樓高樓層，視野開闊，格局方正、採光通風佳。附平面車位，拎包即可入住。'],
-   ['apt','久樘四季 VILLA 精選 2 房','草屯鎮富春路',798,858,'28.24','2房2廳1衛','2/12樓'],
-   ['villa','草屯全新雙車位五樓電梯別墅','草屯鎮中正路',1680,1780,'67.45','3房2廳5衛','1~5/5樓'],
-   ['shop','草屯中正路百坪旗艦店面','草屯鎮中正路',2680,0,'152.90','店面，8房2廳4衛','1~5/5樓'],
-   ['villa','草屯稀有六房臨路車庫別墅','草屯鎮玉屏路',1380,0,'67.84','6房2廳3衛','1~4/4樓'],
-   ['villa','草屯親水公園虎山重劃區透天','草屯鎮正義街',898,988,'41.98','6房3廳4衛','1~2/2樓'],
-   ['apt','草屯中山臻邸兩房平車','草屯鎮中山街',1130,0,'33.14','2房1廳1衛','10/15樓'],
-   ['villa','南投自立車庫透天','南投市自立一路',898,0,'44.93','3房3廳3衛','1~3/3樓'],
-   ['apt','草屯之星大兩房高樓層','草屯鎮芬草路二段',768,0,'30.12','2房2廳1衛','9/12樓'],
-   ['shop','水里正市區旁四房臨路店住','水里鄉水信路一段',498,0,'43.28','4房1廳3衛','1~3/3樓'],
-   ['apt','草屯群合 iDo 兩房平車','草屯鎮北投路',858,1158,'34.60','2房1廳1衛','11/12樓'],
-   ['land','田尾 68 米面寬農舍','彰化縣田尾鄉三豐路',1396,0,'32.31','1房1廳','1/1樓'],
-   ['apt','富宇博愛苑大兩房','草屯鎮博愛路',998,1028,'38.24','2房2廳1衛','3/15樓'],
-   ['land','南投正市區百坪商業建地','南投市包尾段',2688,3180,'土地145.20','',''],
-   ['apt','草屯昌祐敦和三房平車（預售）','草屯鎮成功路一段',1268,1288,'42.02','3房2廳2衛','7/14樓'],
-   ['villa','草屯稀有大六房車庫別墅','草屯鎮玉屏路',1130,1280,'75.87','6房2廳3衛','1~4/4樓'],
-   ['villa','草屯七大房電梯雙車豪墅','草屯鎮新庄一路',2680,2880,'94.52','7房3廳7衛','1~5/5樓'],
-   ['land','集集北勢坑段農牧用地','集集鎮北勢坑段',388,510,'土地2,597.35','',''],
-   ['apt','富宇中山溱邸挑高兩房','草屯鎮中山街',1299,1498,'33.14','2房1廳1衛','1/15樓'],
-   ['apt','芬園廣宣薪世代三房平車','彰化縣芬園鄉嘉東街',898,928,'29.28','3房2廳2衛','7/7樓'],
-   ['shop','草屯復興路前後臨路店住','草屯鎮復興路',1090,1160,'53.13','4房3廳3衛','1~4/4樓'],
-   ['villa','東草屯全新整理車庫透天','草屯鎮玉屏路',798,868,'34.94','3房2廳3衛','1~2/2樓'],
-   ['villa','草屯將軍廟旁全新整理透天','草屯鎮中正路',768,838,'33.12','4房3廳2衛','1~2/2樓'],
-   ['land','草屯陽明山 13 米面寬丙建送組合屋','南投縣草屯鎮',780,0,'土地78.71','',''],
-   ['villa','近南開輕屋齡清水模電梯雙車墅','南投縣草屯鎮',2480,0,'82.90','3房3廳4衛','1~4/4樓'],
-   ['apt','南投福崗晴園兩年新屋三房平車','南投縣南投市',798,0,'32.63','3房1廳2衛','2/5樓'],
-   ['apt','南投吉富市全新未住三房景觀戶','南投縣南投市',1088,0,'40.18','3房2廳2衛','8/12樓'],
-   ['land','草屯北投段三面路農地','南投縣草屯鎮',1428,0,'土地338.80','',''],
-   ['villa','草屯中興圓環虎山路旁別墅','南投縣南投市',1250,0,'59.91','4房3廳3衛','1~3/3樓'],
-   ['villa','草屯東草屯交流道 33 米大面寬大平房','南投縣草屯鎮',1698,0,'42.05','3房2廳2衛','1~2/2樓'],
-   ['shop','草屯形象商圈正育英街稀有金店面','南投縣草屯鎮',1780,0,'50.72','7房2廳4衛','1~4/4樓'],
-   ['apt','草屯碧山質感二房','南投縣草屯鎮',900,0,'28.17','2房2廳1衛','2/5樓'],
-   ['apt','南崗就業核心低總價電梯套房 3A','南投縣南投市',430,0,'14.02','1房1廳1衛','3/5樓'],
-   ['apt','草屯幸福時光兩房雙衛浴車位廈','南投縣草屯鎮',798,0,'30.84','2房2廳2衛','9/11樓'],
-   ['villa','全新雙車美墅交通便利','南投縣草屯鎮',1520,0,'52.15','4房3廳3衛','1~3/3樓'],
-   ['land','田尾正中正路二段雙面路農地','彰化縣田尾鄉',849,0,'土地446.79','',''],
-   ['apt','南崗就業核心低總價電梯套房 3B','南投縣南投市',367,0,'11.96','1房1廳1衛','3/5樓'],
-   ['apt','大華縱橫高鐵站前大兩房','台中市烏日區',1528,0,'35.67','2房1廳2衛','14/24樓'],
-   ['apt','草屯市區幸福天空高樓層三房','南投縣草屯鎮',1480,1580,'46.62','3房2廳2衛','11/11樓'],
-   ['ind','南崗核心乙工區千坪廠房','南投縣南投市',21651,0,'158.71','','1~2/2樓'],
-   ['shop','碧峰黃金店住合一 4 房 4 衛','南投縣草屯鎮',1280,1380,'34.04','4房3廳4衛','1~2/2樓'],
-   ['villa','仁美核心全新雙車別墅','台中市大里區',2198,2250,'58.38','4房3廳4衛','1~4/4樓'],
-   ['apt','草屯市中心大觀天下景觀三房','南投縣草屯鎮',658,0,'37.28','3房2廳2衛','7/10樓'],
-   ['villa','南投興大特區七大房透天','南投縣南投市',1260,0,'47.54','7房3廳3衛','1~3/3樓']
-  ].map(function(r,i){return{i:i,t:r[0],n:r[1],a:r[2],p:r[3],o:r[4],g:r[5],l:r[6],f:r[7],img:r[8]||'',d:r[9]||''};});
-  var ART={
-   villa:'<svg viewBox="0 0 320 240" aria-hidden="true"><rect width="320" height="240" fill="#e3efed"/><rect y="180" width="320" height="60" fill="#9ccfc4"/><rect x="70" y="90" width="180" height="92" fill="#fff"/><path d="M58 94 160 40l102 54z" fill="#e4572e"/><rect x="146" y="130" width="30" height="52" fill="#0f5257"/><rect x="86" y="112" width="34" height="28" fill="#cfe5e1"/><rect x="200" y="112" width="34" height="28" fill="#cfe5e1"/></svg>',
-   apt:'<svg viewBox="0 0 320 240" aria-hidden="true"><rect width="320" height="240" fill="#e3efed"/><rect y="190" width="320" height="50" fill="#9ccfc4"/><rect x="100" y="34" width="120" height="158" fill="#fff"/><g fill="#cfe5e1"><rect x="114" y="48" width="24" height="20"/><rect x="148" y="48" width="24" height="20"/><rect x="182" y="48" width="24" height="20"/><rect x="114" y="82" width="24" height="20"/><rect x="148" y="82" width="24" height="20"/><rect x="182" y="82" width="24" height="20"/><rect x="114" y="116" width="24" height="20"/><rect x="148" y="116" width="24" height="20"/><rect x="182" y="116" width="24" height="20"/></g><rect x="148" y="156" width="24" height="36" fill="#0f5257"/></svg>',
-   shop:'<svg viewBox="0 0 320 240" aria-hidden="true"><rect width="320" height="240" fill="#e3efed"/><rect y="190" width="320" height="50" fill="#9ccfc4"/><rect x="60" y="70" width="200" height="122" fill="#fff"/><path d="M52 74h216l-14 -34H66z" fill="#e4572e"/><rect x="80" y="110" width="70" height="82" fill="#cfe5e1"/><rect x="170" y="110" width="70" height="82" fill="#cfe5e1"/><rect x="152" y="136" width="16" height="56" fill="#0f5257"/></svg>',
-   land:'<svg viewBox="0 0 320 240" aria-hidden="true"><rect width="320" height="240" fill="#d8ecd0"/><path d="M50 190 110 80h170l-34 110z" fill="#9ccfc4" stroke="#0f5257" stroke-width="4" stroke-dasharray="10 8"/><circle cx="64" cy="52" r="18" fill="#e4572e"/></svg>'
-  };
-  ART.other=ART.apt;ART.ind=ART.shop;
-  var type='all', range='all', rail=document.getElementById('rail'), ov=document.getElementById('ov'), sheet=document.getElementById('sheet'), lastFocus=null;
+  var LINE='https://lin.ee/EuOuD2A', PAGE=24;
+  var D=window.LISTINGS||[];
+  var TYPES=[['all','全部'],['villa','透天別墅'],['apt','大樓華廈'],['shop','店面'],['land','土地農舍'],['other','其他']];
+  var st={type:'all',area:'all',range:'all',q:'',sort:'new',shown:PAGE};
+  var grid=document.getElementById('lgrid'),ov=document.getElementById('ov'),sheet=document.getElementById('sheet'),lastFocus=null;
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]});}
   function money(n){return n.toLocaleString('zh-TW');}
-  function pingText(x){return /^土地/.test(x.g)?x.g.replace('土地','土地 ')+' 坪':'建物 '+x.g.replace('（總建）',' 坪（總建）').replace(/^([\d.]+)$/,'$1 坪');}
-  function photo(x){return x.img?'<img src="'+x.img+'" alt="'+esc(x.n)+'" loading="lazy">':ART[x.t];}
-  function priceHtml(x,big){var h=money(x.p)+' <small>萬</small>';if(x.o){h+='<s>'+money(x.o)+'</s><em>降 '+(x.o-x.p)+' 萬</em>';}return h;}
-  function inRange(p){if(range==='all')return true;var r=range.split('-');return p>=+r[0]&&p<+r[1];}
+  function town(a){var m=a.match(/^(.{2}[縣市])(.{2,3}?[鄉鎮市區])/);return m?m[2]:'其他';}
+  function priceHtml(x){var h=money(x.p)+' <small>萬</small>';if(x.o){h+='<s>'+money(x.o)+'</s><em>降 '+money(Math.round(x.o-x.p))+' 萬</em>';}return h;}
+  function specs(x){return [x.land,x.reg,x.l,x.f].filter(Boolean).join('｜');}
+  var areas={};D.forEach(function(x){var t=town(x.a);areas[t]=(areas[t]||0)+1;});
+  var sel=document.getElementById('flt-area');
+  Object.keys(areas).sort(function(a,b){return areas[b]-areas[a];}).forEach(function(t){var o=document.createElement('option');o.value=t;o.textContent=t+'（'+areas[t]+'）';sel.appendChild(o);});
+  function list(){
+    var q=st.q.trim().toLowerCase(),r=st.range==='all'?null:st.range.split('-').map(Number);
+    var a=D.filter(function(x){return(st.type==='all'||x.t===st.type)&&(st.area==='all'||town(x.a)===st.area)&&(!r||(x.p>=r[0]&&x.p<r[1]))&&(!q||(x.n+' '+x.a+' '+x.l+' '+x.k+' '+x.d).toLowerCase().indexOf(q)>=0);});
+    if(st.sort==='pa')a.sort(function(x,y){return x.p-y.p;});
+    else if(st.sort==='pd')a.sort(function(x,y){return y.p-x.p;});
+    else if(st.sort==='cut')a.sort(function(x,y){return (y.o?y.o-y.p:0)-(x.o?x.o-x.p:0);});
+    return a;
+  }
   function render(){
-    var list=D.filter(function(x){return(type==='all'||x.t===type)&&inRange(x.p);});
-    document.getElementById('cnt').textContent='共 '+list.length+' 件';
-    if(!list.length){rail.innerHTML='<p class="empty">這個條件目前沒有物件，換個條件看看，或直接打電話問我。</p>';return;}
-    rail.innerHTML=list.map(function(x){
-      var sub=[x.a,pingText(x),x.l,x.f].filter(Boolean).join('｜');
-      return '<button class="lc" type="button" data-i="'+x.i+'"><span class="ph">'+photo(x)+'</span><span class="bd"><span class="tg">'+TN[x.t]+'</span><h3>'+esc(x.n)+'</h3><span class="pr">'+priceHtml(x)+'</span><p class="sp">'+esc(sub)+'</p><span class="mr">看簡介 ›</span></span></button>';
+    var a=list();
+    document.getElementById('cnt').textContent='共 '+a.length+' 件';
+    if(!a.length){grid.innerHTML='<p class="empty">這個條件目前沒有物件，換個條件看看，或直接打電話問我。</p>';document.getElementById('more-btn').hidden=true;return;}
+    grid.innerHTML=a.slice(0,st.shown).map(function(x){
+      return '<button class="lc" type="button" data-id="'+x.id+'"><span class="ph"><img src="photos/'+x.id+'.jpg" alt="'+esc(x.n)+'" loading="lazy"></span><span class="bd"><span class="tg">'+esc(x.k)+'</span><h3>'+esc(x.n)+'</h3><span class="pr">'+priceHtml(x)+'</span><p class="sp">'+esc(x.a)+'<br>'+esc(specs(x))+'</p><span class="mr">看簡介 ›</span></span></button>';
     }).join('');
-    rail.scrollTo({left:0});
+    document.getElementById('more-btn').hidden=a.length<=st.shown;
   }
-  function chips(){
-    var box=document.getElementById('tchips');
-    box.innerHTML=TYPES.map(function(t){return '<button class="chip" type="button" data-t="'+t[0]+'" aria-pressed="'+(t[0]===type)+'">'+t[1]+'</button>';}).join('');
-  }
-  document.getElementById('tchips').addEventListener('click',function(e){var b=e.target.closest('[data-t]');if(!b)return;type=b.dataset.t;chips();render();});
-  document.getElementById('flt-price').addEventListener('change',function(e){range=e.target.value;render();});
-  function scrollRail(dir){rail.scrollBy({left:dir*Math.min(rail.clientWidth*0.8,600),behavior:'smooth'});}
-  document.getElementById('rl').addEventListener('click',function(){scrollRail(-1);});
-  document.getElementById('rr').addEventListener('click',function(){scrollRail(1);});
-  rail.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){scrollRail(1);e.preventDefault();}if(e.key==='ArrowLeft'){scrollRail(-1);e.preventDefault();}});
+  function chips(){document.getElementById('tchips').innerHTML=TYPES.map(function(t){return '<button class="chip" type="button" data-t="'+t[0]+'" aria-pressed="'+(t[0]===st.type)+'">'+t[1]+'</button>';}).join('');}
+  function reset(){st.shown=PAGE;render();}
+  document.getElementById('tchips').addEventListener('click',function(e){var b=e.target.closest('[data-t]');if(!b)return;st.type=b.dataset.t;chips();reset();});
+  document.getElementById('flt-area').addEventListener('change',function(e){st.area=e.target.value;reset();});
+  document.getElementById('flt-price').addEventListener('change',function(e){st.range=e.target.value;reset();});
+  document.getElementById('flt-sort').addEventListener('change',function(e){st.sort=e.target.value;reset();});
+  var tq;document.getElementById('flt-q').addEventListener('input',function(e){clearTimeout(tq);tq=setTimeout(function(){st.q=e.target.value;reset();},200);});
+  document.getElementById('more-btn').addEventListener('click',function(){st.shown+=PAGE;render();});
   function openSheet(x){
     lastFocus=document.activeElement;
-    var desc=x.d||('位於'+(x.a||'南投')+'，'+(x.l?x.l+'，':'')+pingText(x)+(x.f?'，'+x.f:'')+'。更多細節與現場實況，歡迎來電或加 LINE 詢問。');
-    var rows=[['總價',money(x.p)+' 萬'],['類型',TN[x.t]],['坪數',pingText(x)]];
-    if(x.l)rows.push(['格局',x.l]);if(x.f)rows.push(['樓層',x.f]);if(x.a)rows.push(['位置',x.a]);
-    sheet.innerHTML='<button class="x" type="button" id="sx" aria-label="關閉">×</button><div class="ph">'+photo(x)+'</div><div class="bd"><h3>'+esc(x.n)+'</h3><div class="pr">'+priceHtml(x)+'</div><dl>'+rows.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>';}).join('')+'</dl><p class="ds">'+esc(desc)+'</p><div class="acts"><a class="btn hot" href="tel:0933419819">撥打電話</a><a class="btn primary" href="'+LINE+'" target="_blank" rel="noopener">LINE 預約看屋</a><button class="btn" type="button" id="scp">複製詢問</button></div><p class="nt" id="snt">'+(x.img?'':'實景照片歡迎來電索取。')+'價格與狀態以現場為準。</p></div>';
+    var rows=[['總價',money(x.p)+' 萬'],['類型',x.k]];
+    if(x.land)rows.push(['地坪',x.land.replace('地坪','')+' 坪']);
+    if(x.reg)rows.push(['建坪',x.reg.replace('建坪','')+' 坪']);
+    if(x.main)rows.push(['主建物',x.main.replace(/^主\+?陽?平?/,'')+' 坪']);
+    if(x.l)rows.push(['格局',x.l]);if(x.f)rows.push(['樓層',x.f]);if(x.age)rows.push(['屋齡',x.age]);if(x.car)rows.push(['車位',x.car]);
+    rows.push(['位置',x.a]);
+    var desc=x.d||('位於'+x.a+'。更多細節與現場實況，歡迎來電或加 LINE 詢問。');
+    sheet.innerHTML='<button class="x" type="button" id="sx" aria-label="關閉">×</button><div class="ph"><img src="photos/'+x.id+'.jpg" alt="'+esc(x.n)+'"></div><div class="bd"><h3>'+esc(x.n)+'</h3><div class="pr">'+priceHtml(x)+'</div><dl>'+rows.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>';}).join('')+'</dl>'+(x.tags.length?'<div class="tags">'+x.tags.map(function(t){return '<span>'+esc(t)+'</span>';}).join('')+'</div>':'')+'<p class="ds">'+esc(desc)+'</p><div class="acts"><a class="btn hot" href="tel:0933419819">撥打電話</a><a class="btn primary" href="'+LINE+'" target="_blank" rel="noopener">LINE 預約看屋</a><button class="btn" type="button" id="scp">複製詢問</button></div><p class="nt">更多照片與完整資訊：<a href="https://buy.yungching.com.tw/house/'+x.id+'" target="_blank" rel="noopener">永慶物件頁（編號 '+x.id+'）</a>。價格與狀態以現場為準。</p></div>';
     ov.classList.add('on');document.body.style.overflow='hidden';
-    document.getElementById('sx').focus();
-    document.getElementById('sx').onclick=closeSheet;
-    document.getElementById('scp').onclick=function(){var t='曉盈您好，我想詢問「'+x.n+'」（'+money(x.p)+' 萬），請與我聯絡。';var b=this;
+    document.getElementById('sx').focus();document.getElementById('sx').onclick=closeSheet;
+    document.getElementById('scp').onclick=function(){var t='曉盈您好，我想詢問「'+x.n+'」（'+money(x.p)+' 萬，物件編號 '+x.id+'），請與我聯絡。',b=this;
       (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='已複製';},function(){b.textContent='請直接撥打電話';});};
   }
   function closeSheet(){ov.classList.remove('on');document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus();}
-  rail.addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(b)openSheet(D[+b.dataset.i]);});
+  grid.addEventListener('click',function(e){var b=e.target.closest('[data-id]');if(!b)return;var x=D.find(function(y){return y.id===b.dataset.id;});if(x)openSheet(x);});
   ov.addEventListener('click',function(e){if(e.target===ov)closeSheet();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('on'))closeSheet();});
   chips();render();
