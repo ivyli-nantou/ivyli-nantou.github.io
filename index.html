@@ -49,7 +49,7 @@ a{color:inherit}
   <div class="wrap">
     <a class="logo" href="#top">李曉盈<small>房產顧問</small></a>
     <nav class="nav" aria-label="主選單">
-      <a href="#picks">精選物件</a><a href="#all">全部物件</a><a href="#more">更多物件</a><a href="#service">服務</a><a href="#calc">房貸試算</a><a href="#contact">聯絡</a>
+      <a href="#picks">精選物件</a><a href="#all">全部物件</a><a href="#more">更多物件</a><a href="#court">法拍屋</a><a href="#service">服務</a><a href="#calc">房貸試算</a><a href="#contact">聯絡</a>
     </nav>
   </div>
 </header>
@@ -329,6 +329,49 @@ section.blk{padding:38px 0}
         <a class="btn primary" href="https://www.facebook.com/share/g/1EeTtNWwW2/?mibextid=wwXIfr" target="_blank" rel="noopener">前往臉書社團</a>
       </div>
     </div>
+  </div>
+</section>
+
+<style>
+.go{background:#0f5257;color:#fff;border-radius:16px;padding:24px 20px;display:grid;gap:18px}
+.go h3{font-size:22px}.go p{margin:6px 0 0;color:#d5e8e6}
+.go .btn{background:#ffd35c;border-color:#ffd35c;color:#14302f;min-height:52px;width:100%}
+.go small{display:block;margin-top:8px;font-size:14px;color:#d5e8e6}
+.court ol{list-style:none;counter-reset:s;margin:22px 0 0;padding:0;display:grid;gap:14px}
+.court li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px}
+.court li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font-weight:700;display:grid;place-items:center}
+.court li b,.know dt{font-weight:700}
+.court li span{display:block;font-size:15px;color:var(--muted)}
+.court h3.h{font-size:20px;margin:30px 0 12px}
+.know{margin:0;display:grid;gap:0 28px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));border-bottom:1px solid var(--line)}
+.know div{padding:14px 0;border-top:1px solid var(--line)}
+.know dd{margin:2px 0 0;font-size:15px;color:var(--muted)}
+.court .ask{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+.court .src{font-size:14px;color:var(--muted);margin:16px 0 0}
+@media (min-width:700px){.go{grid-template-columns:minmax(0,1fr) 300px;align-items:center;padding:28px}.court ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section class="blk court" id="court">
+  <div class="wrap">
+    <h2>南投法拍屋查詢</h2>
+    <p class="sub">南投地方法院的法拍資料，直接看司法院官方網站，隨時都是最新的。</p>
+    <div class="go">
+      <div><h3>查南投地方法院法拍屋</h3><p>拍賣日期、底價、地址和法院公告，都在官方網站上。</p></div>
+      <div><a class="btn" href="https://aomp109.judicial.gov.tw/judbp/wkw/WHD1A02.htm" target="_blank" rel="noopener">前往司法院查詢</a><small>會開啟司法院網站，查詢免費。</small></div>
+    </div>
+    <ol>
+      <li><div><b>法院選「南投」</b><span>打開後先選臺灣南投地方法院，再選房屋或土地。</span></div></li>
+      <li><div><b>打開拍賣公告</b><span>看清楚底價、坪數、持分和是否點交。</span></div></li>
+      <li><div><b>把案號傳給我</b><span>我幫你看附近行情，比較底價划不划算。</span></div></li>
+    </ol>
+    <h3 class="h">投標前先弄懂這四件事</h3>
+    <dl class="know">
+      <div><dt>點交或不點交</dt><dd>不點交代表法院不負責請人搬走，屋內有人時要自己處理。</dd></div>
+      <div><dt>保證金</dt><dd>投標當天就要準備，通常是底價的兩成左右。</dd></div>
+      <div><dt>尾款時間很短</dt><dd>得標後通常 7 天內要繳清，需要貸款的話要先問好銀行。</dd></div>
+      <div><dt>多半不能先看屋</dt><dd>屋況、漏水、增建和欠繳的管理費，都要先打聽。</dd></div>
+    </dl>
+    <div class="ask"><a class="btn hot" href="https://lin.ee/EuOuD2A" target="_blank" rel="noopener">LINE 問法拍行情</a><a class="btn" href="tel:0933419819">撥打 0933-419819</a></div>
+    <p class="src">資料來源：司法院法拍屋查詢。拍賣條件、金額和期限，一律以法院公告為準。</p>
   </div>
 </section>
 
