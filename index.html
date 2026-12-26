@@ -102,6 +102,14 @@ section.blk{padding:38px 0}
 .card li{font-size:13px;background:var(--soft);padding:2px 10px;border-radius:99px}
 .card img{display:block;width:100%;height:auto}
 .card.feat{max-width:720px}
+.picks-wrap{position:relative}
+#cards{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin;grid-template-columns:none}
+#cards .card{flex:0 0 auto;width:min(86vw,520px);max-width:none;scroll-snap-align:start}
+#cards .card img{aspect-ratio:4/3;object-fit:contain;background:var(--soft)}
+.pbtn{position:absolute;top:40%;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer;display:none;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.pbtn.l{left:-10px}.pbtn.r{right:-10px}
+@media (hover:hover) and (min-width:760px){.pbtn{display:block}}
+.phint{font-size:13px;color:var(--muted);text-align:center;margin:0}
 .card .price s{font-size:15px;color:var(--muted);font-weight:500;margin-left:6px}
 .card .price em{font-style:normal;font-size:13px;color:#fff;background:var(--accent);padding:2px 10px;border-radius:99px;margin-left:6px;vertical-align:middle}
 .card .desc{margin:0;font-size:15px;color:var(--muted)}
@@ -112,7 +120,12 @@ section.blk{padding:38px 0}
   <div class="wrap">
     <h2>精選物件</h2>
     <p class="sub">每間都可以直接打電話或複製資訊問我，我回覆最快。</p>
-    <div class="grid" id="cards"></div>
+    <div class="picks-wrap">
+      <button class="pbtn l" id="pl" type="button" aria-label="上一個">‹</button>
+      <div class="grid" id="cards" tabindex="0" aria-label="精選物件，可左右滑動"></div>
+      <button class="pbtn r" id="pr" type="button" aria-label="下一個">›</button>
+    </div>
+    <p class="phint">← 左右滑動看更多精選 →</p>
     <p class="sub" style="margin-top:18px">更多物件陸續上架，也可以直接問我有沒有符合你預算的。</p>
   </div>
 </section>
@@ -420,6 +433,10 @@ cards.addEventListener('click', async e => {
   catch { b.textContent = '請手動撥打'; }
   setTimeout(()=>b.textContent='複製詢問', 1800);
 });
+
+(function(){var c=document.getElementById('cards');function go(d){c.scrollBy({left:d*Math.min(c.clientWidth*0.9,540),behavior:'smooth'});}
+document.getElementById('pl').onclick=function(){go(-1);};document.getElementById('pr').onclick=function(){go(1);};
+c.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(1);e.preventDefault();}if(e.key==='ArrowLeft'){go(-1);e.preventDefault();}});})();
 
 // 房貸試算
 const $ = id => document.getElementById(id);
