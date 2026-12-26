@@ -61,8 +61,14 @@ a{color:inherit}
 .hero p{max-width:34em;color:var(--muted);margin:0 0 20px}
 .hero .acts{display:flex;flex-wrap:wrap;gap:10px}
 .hgrid{display:grid;gap:22px;align-items:center;grid-template-columns:1fr}
-.me{width:min(60%,240px);height:auto;border-radius:16px;justify-self:center;border:4px solid var(--card);box-shadow:0 6px 20px rgba(0,0,0,.12)}
-@media (min-width:700px){.hgrid{grid-template-columns:260px 1fr;gap:36px}.me{width:100%}}
+.stage{position:relative;width:100%;max-width:400px;aspect-ratio:10/9;justify-self:center;isolation:isolate}
+.arch{position:absolute;left:23%;right:23%;top:4%;bottom:5%;border-radius:999px 999px 14px 14px;background:radial-gradient(circle at 50% 32%,#4f9c98,#0f5257 72%);box-shadow:0 0 0 5px var(--card),0 0 0 6.5px #c9a35a}
+.ring{position:absolute;left:12%;right:12%;top:57%;height:24%;border:1.5px dashed #c9a35a;border-radius:50%;opacity:.7}
+.stage .me{position:absolute;z-index:50;left:50%;bottom:5%;height:88%;width:auto;transform:translateX(-50%);filter:none}
+.isle{position:absolute;left:50%;top:69%;width:24%;margin:-13% 0 0 -12%;will-change:transform}
+.isle svg{display:block;width:100%;height:auto;overflow:visible}
+.isle b{position:absolute;left:50%;top:-15px;transform:translateX(-50%);white-space:nowrap;font-size:14px;line-height:1;padding:5px 10px;border-radius:7px;background:#0f5257;color:#fff;border:1.5px solid #fff}
+@media (min-width:700px){.hgrid{grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:36px}}
 .areas{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .areas span{font-size:14px;padding:3px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
 .num{margin-top:14px;font-size:15px;color:var(--muted)}
@@ -70,7 +76,14 @@ a{color:inherit}
 </style>
 <section class="hero" id="top">
   <div class="wrap hgrid">
-   <img class="me" src="portrait.jpg" alt="房產顧問李曉盈">
+   <div class="stage" id="stage">
+    <div class="arch"></div><div class="ring"></div>
+    <img class="me" src="portrait-cut.webp" width="299" height="689" alt="房產顧問李曉盈">
+    <div class="isle"><svg viewBox="0 0 100 112" aria-hidden="true"><path d="M8 62Q14 84 34 92Q48 112 60 100Q84 96 92 62Z" fill="#8a6142"/><path d="M50 66Q56 88 48 106Q58 110 62 99Q84 95 92 62Z" fill="#6d4a31"/><ellipse cx="50" cy="61" rx="43" ry="14" fill="#5f9e4a"/><ellipse cx="47" cy="59" rx="38" ry="11" fill="#7dbb5c"/><path d="M28 38h32v24H28z" fill="#fff6e6"/><path d="M60 38l14-3v23l-14 4z" fill="#e3d2b4"/><path d="M22 40L42 20l12 0 24 16-17 4z" fill="#a8452b"/><path d="M22 40L42 20l19 20z" fill="#cf6040"/><path d="M39 47h9v15h-9z" fill="#7a4a2c"/><path d="M31 44h6v7h-6zM51 44h6v7h-6zM64 43l6-1v7l-6 1z" fill="#7cc0cf"/><g transform="translate(18 62) scale(0.9)"><path d="M-1.5 0h3v-8h-3z" fill="#6d4a31"/><circle cy="-13" r="8" fill="#3c7d3f"/><circle cx="-2" cy="-15" r="5" fill="#559a4c"/></g><g transform="translate(82 62) scale(0.7)"><path d="M-1.5 0h3v-8h-3z" fill="#6d4a31"/><circle cy="-13" r="8" fill="#3c7d3f"/><circle cx="-2" cy="-15" r="5" fill="#559a4c"/></g></svg><b>草屯</b></div>
+    <div class="isle"><svg viewBox="0 0 100 112" aria-hidden="true"><path d="M8 62Q14 84 34 92Q48 112 60 100Q84 96 92 62Z" fill="#8a6142"/><path d="M50 66Q56 88 48 106Q58 110 62 99Q84 95 92 62Z" fill="#6d4a31"/><ellipse cx="50" cy="61" rx="43" ry="14" fill="#5f9e4a"/><ellipse cx="47" cy="59" rx="38" ry="11" fill="#7dbb5c"/><path d="M12 60L36 20l24 40z" fill="#4c8a78"/><path d="M36 20l24 40H42z" fill="#36705f"/><path d="M40 61L64 30l22 31z" fill="#6aa892"/><path d="M64 30l22 31H66z" fill="#4c8a78"/><path d="M36 20l-7 12 6-2 4 4 4-3z" fill="#fff"/><path d="M30 64q18-7 40 0-20 6-40 0z" fill="#7fcbdc"/><g transform="translate(22 66) scale(0.7)"><path d="M-1.5 0h3v-8h-3z" fill="#6d4a31"/><circle cy="-13" r="8" fill="#3c7d3f"/><circle cx="-2" cy="-15" r="5" fill="#559a4c"/></g><g transform="translate(79 66) scale(0.7)"><path d="M-1.5 0h3v-8h-3z" fill="#6d4a31"/><circle cy="-13" r="8" fill="#3c7d3f"/><circle cx="-2" cy="-15" r="5" fill="#559a4c"/></g></svg><b>南投</b></div>
+    <div class="isle"><svg viewBox="0 0 100 112" aria-hidden="true"><path d="M8 62Q14 84 34 92Q48 112 60 100Q84 96 92 62Z" fill="#8a6142"/><path d="M50 66Q56 88 48 106Q58 110 62 99Q84 95 92 62Z" fill="#6d4a31"/><ellipse cx="50" cy="61" rx="43" ry="14" fill="#5f9e4a"/><ellipse cx="47" cy="59" rx="38" ry="11" fill="#7dbb5c"/><path d="M18 58l28-9 14 5-28 11z" fill="#e2c04f"/><path d="M49 48l12-3 22 9-11 5z" fill="#a9d06a"/><path d="M36 67l27-11 13 5-20 9z" fill="#c98f4a"/><path d="M24 59l27-9M30 62l27-9" stroke="#b8952f" stroke-width="1.5"/><path d="M45 66l25-8M51 68l22-7" stroke="#99652c" stroke-width="1.5"/><path d="M48 24h2.5v32H48z" fill="#6d4a31"/><path d="M50 24l22 7-22 8z" fill="#e4572e"/></svg><b>土地</b></div>
+    <div class="isle"><svg viewBox="0 0 100 112" aria-hidden="true"><path d="M8 62Q14 84 34 92Q48 112 60 100Q84 96 92 62Z" fill="#8a6142"/><path d="M50 66Q56 88 48 106Q58 110 62 99Q84 95 92 62Z" fill="#6d4a31"/><ellipse cx="50" cy="61" rx="43" ry="14" fill="#5f9e4a"/><ellipse cx="47" cy="59" rx="38" ry="11" fill="#7dbb5c"/><path d="M24 28h40v35H24z" fill="#fff6e6"/><path d="M64 28l12-3v33l-12 5z" fill="#dcc9a9"/><path d="M22 22h43v8H22z" fill="#0f5257"/><path d="M65 22l12-3v8l-12 3z" fill="#0a3c40"/><path d="M28 45h15v11H28z" fill="#7cc0cf"/><path d="M48 43h11v20H48z" fill="#7a4a2c"/><path d="M22 33h44l3 9H19z" fill="#fff"/><path d="M22 33h7l-2 9h-8zM37 33h7v9h-8zM52 33h7l2 9h-8z" fill="#e4572e"/><g transform="translate(84 62) scale(0.7)"><path d="M-1.5 0h3v-8h-3z" fill="#6d4a31"/><circle cy="-13" r="8" fill="#3c7d3f"/><circle cx="-2" cy="-15" r="5" fill="#559a4c"/></g></svg><b>店面</b></div>
+   </div>
    <div>
     <span class="tag">永慶不動產 草屯幸福加盟店</span>
     <h1>買房、賣房，<br>找草屯在地的李曉盈</h1>
@@ -85,6 +98,27 @@ a{color:inherit}
    </div>
   </div>
 </section>
+<script>
+/* 小島繞著人物轉：SECONDS 為轉一圈的秒數 */
+{
+  const SECONDS=16, stage=document.getElementById('stage'), isles=[...stage.querySelectorAll('.isle')];
+  const still=matchMedia('(prefers-reduced-motion:reduce)');
+  let turn=.09, last=0, raf=0, seen=true;
+  const place=()=>{
+    const w=stage.clientWidth;
+    isles.forEach((el,i)=>{
+      const a=(turn+i/isles.length)*2*Math.PI, d=Math.sin(a); /* d：1 最前面、-1 最後面 */
+      const s=.84+.2*d;
+      el.style.transform=`translate(${Math.cos(a)*w*.37}px,${d*w*.105}px) scale(${s})`;
+      el.style.zIndex=Math.round(50+(d>=0?1:-1)+d*40);
+    });
+  };
+  const step=t=>{ if(last) turn=(turn+Math.min(t-last,60)/1000/SECONDS)%1; last=t; place(); raf=requestAnimationFrame(step); };
+  const run=()=>{ cancelAnimationFrame(raf); last=0; place(); if(seen&&!still.matches) raf=requestAnimationFrame(step); };
+  new IntersectionObserver(e=>{ seen=e[e.length-1].isIntersecting; run(); }).observe(stage); /* 滑走就暫停，省電 */
+  still.addEventListener('change',run); addEventListener('resize',place); run();
+}
+</script>
 
 <style>
 section.blk{padding:38px 0}
