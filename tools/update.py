@@ -82,11 +82,18 @@ def parse_cards(page):
 
 def fetch_store(list_url):
     found = {}
-    for pg in range(1, 60):
-        cards = parse_cards(get(f'{list_url}?pg={pg}'))
-        new = [c for c in cards if c['id'] not in found]
-        if not new:  # 超過最後一頁時網站會重複顯示最後一頁
-            break
+    first = get(f'{list_url}?pg=1')
+    last = max([int(n) for n in re.findall(r'[?&]pg=(\d+)', first)] or [1])
+    print(f'  共 {last} 頁')
+    for pg in range(1, last + 1):
+        for attempt in range(3):  # 網站偶爾回傳重複或空白的頁面，重抓幾次
+            page = first if (pg == 1 and attempt == 0) else get(f'{list_url}?pg={pg}')
+            cards = parse_cards(page)
+            new = [c for c in cards if c['id'] not in found]
+            if new or (pg == last and cards):
+                break
+            print(f'  第 {pg} 頁沒有新物件，重抓')
+            time.sleep(5)
         for c in new:
             found[c['id']] = c
         print(f'  第 {pg} 頁：{len(cards)} 件（累計 {len(found)}）')
