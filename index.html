@@ -87,6 +87,26 @@ a{color:inherit}
 .room h1{font-size:clamp(38px,5vw,56px)}.room .shop{font-size:17px}
 .room .me{height:88%;left:min(84%,calc(50% + 350px))}
 .under{display:grid;grid-template-columns:1fr auto;gap:0 40px;align-items:start}}
+.tq{display:block;position:relative;overflow:hidden;border-radius:22px;text-decoration:none;color:#fff;background:#0b1730;box-shadow:0 14px 34px -18px rgba(8,22,40,.55);margin:6px 0 34px;isolation:isolate}
+.tq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s ease}
+.tq::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,16,34,.05) 0%,rgba(6,16,34,.35) 40%,rgba(6,16,34,.88) 100%)}
+.tq .in{display:flex;flex-direction:column;justify-content:flex-end;min-height:300px;padding:20px 20px 18px}
+.tq .bd{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;letter-spacing:1px;padding:5px 12px;border-radius:99px;background:rgba(98,217,243,.18);border:1px solid rgba(160,233,250,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);margin-bottom:auto}
+.tq .bd i{width:8px;height:8px;border-radius:50%;background:#62d9f3;box-shadow:0 0 0 0 rgba(98,217,243,.7);animation:tqp 2s infinite}
+@keyframes tqp{70%{box-shadow:0 0 0 9px rgba(98,217,243,0)}100%{box-shadow:0 0 0 0 rgba(98,217,243,0)}}
+.tq h2{font-size:clamp(28px,7vw,38px);font-weight:700;letter-spacing:2px;margin-top:18px;color:#fff}
+.tq .sub{margin:2px 0 0;font-size:15px;color:#d6e6f2}
+.tq .fx{display:flex;flex-wrap:wrap;gap:6px 8px;margin:12px 0 16px;padding:0;list-style:none}
+.tq .fx li{font-size:13px;padding:3px 10px;border-radius:8px;background:rgba(255,255,255,.14)}
+.tq .go{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid rgba(255,255,255,.22);padding-top:14px}
+.tq .pr{font:700 30px/1 var(--display);color:#ffc46b}.tq .pr small{font-size:15px;margin-left:3px;color:#ffe2b0}
+.tq .cta{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:99px;background:#ffc46b;color:#1d1002;font-weight:700;white-space:nowrap}
+.tq .cta b{transition:transform .25s}
+.tq:hover img,.tq:focus-visible img{transform:scale(1.04)}.tq:hover .cta b{transform:translateX(4px)}
+.tq-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:4px 0 12px}
+.tq-h h3{font-size:20px}.tq-h span{font-size:14px;color:var(--muted)}
+@media (min-width:700px){.tq .in{min-height:340px;padding:28px 32px 26px;max-width:620px}.tq::before{background:linear-gradient(90deg,rgba(6,16,34,.9) 0%,rgba(6,16,34,.6) 48%,rgba(6,16,34,.05) 100%)}}
+@media (prefers-reduced-motion:reduce){.tq .bd i{animation:none}.tq img{transition:none}}
 </style>
 <section class="hero" id="top">
   <div class="room" id="room">
@@ -117,6 +137,19 @@ a{color:inherit}
       <p class="num">電話：<b>0933-419819</b></p>
       <div class="areas"><span>草屯</span><span>南投市</span><span>名間</span></div>
     </div>
+  </div>
+  <div class="wrap">
+    <div class="tq-h"><h3>曉盈帶你 3D 看房</h3><span>手指拖曳就能轉</span></div>
+    <a class="tq" href="tianqin/" aria-label="英倫天琴 3D 互動看房，1,150 萬">
+      <img src="tianqin/cover.jpg" alt="" loading="lazy" width="900" height="675">
+      <div class="in">
+        <span class="bd"><i></i>3D 互動看房</span>
+        <h2>英倫天琴</h2>
+        <p class="sub">南投市文化路・頂樓視野 3 房平車</p>
+        <ul class="fx"><li>7 / 7 樓</li><li>44.35 坪</li><li>3 房 2 廳 2 衛</li><li>附平面車位</li></ul>
+        <div class="go"><span class="pr">1,150<small>萬</small></span><span class="cta">進入 3D 導覽 <b>→</b></span></div>
+      </div>
+    </a>
   </div>
 </section>
 <script>
