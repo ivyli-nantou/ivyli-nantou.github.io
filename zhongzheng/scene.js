@@ -36,14 +36,24 @@ c=mix(c,vec3(.17,.16,.18)*road*(.5+min(vb,1.)*.5),Y);c*=1.-smoothstep(380.*F,110
 const dseg=(x,z,a,b)=>{const dx=b[0]-a[0],dz=b[1]-a[1];let u=((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz||1);u=Math.max(0,Math.min(1,u));return Math.hypot(x-a[0]-u*dx,z-a[1]-u*dz)};
 // buildings
 const B=[];const TL=-.27;
-const HX=2,HZ=-12;const main=[{x:HX,z:HZ,w:4.8,d:32,h:17.5,r:-.02,m:1}];
+const HX=-1.5,HZ=-7.9;const main=[{x:HX,z:HZ,w:4.6,d:32.6,h:17.5,r:0,m:1}];
 main.forEach(b=>B.push(b));
 const hit=(x,z,r)=>{for(const b of B){const R0=b.m?5:Math.min(b.w,b.d)*.5+2;if(Math.hypot(b.x-x,b.z-z)<R0+r*.55)return true}return Math.hypot(x-HX,z-HZ)<9};
-for(const b of MAP.b){const xs=b.p.map(p=>p[0]),zs=b.p.map(p=>p[1]);const x=(Math.min(...xs)+Math.max(...xs))/2,z=(Math.min(...zs)+Math.max(...zs))/2;if(Math.hypot(x,z)>750||Math.hypot(x-HX,z-HZ)<9)continue;const e=Math.hypot(b.p[1][0]-b.p[0][0],b.p[1][1]-b.p[0][1]),f=b.p[2]?Math.hypot(b.p[2][0]-b.p[1][0],b.p[2][1]-b.p[1][1]):e;if(e<4||f<4||e>90||f>90)continue;B.push({x,z,w:e,d:f,h:(b.l||3)*3.6+2,r:-Math.atan2(b.p[1][1]-b.p[0][1],b.p[1][0]-b.p[0][0]),m:0})}
+for(const b of MAP.b){const xs=b.p.map(p=>p[0]),zs=b.p.map(p=>p[1]);const x=(Math.min(...xs)+Math.max(...xs))/2,z=(Math.min(...zs)+Math.max(...zs))/2;if(Math.hypot(x,z)>750||(x>-52&&x<19&&z>-62&&z<9))continue;const e=Math.hypot(b.p[1][0]-b.p[0][0],b.p[1][1]-b.p[0][1]),f=b.p[2]?Math.hypot(b.p[2][0]-b.p[1][0],b.p[2][1]-b.p[1][1]):e;if(e<4||f<4||e>90||f>90)continue;B.push({x,z,w:e,d:f,h:(b.l||3)*3.6+2,r:-Math.atan2(b.p[1][1]-b.p[0][1],b.p[1][0]-b.p[0][0]),m:0})}
+
+// 同一街廓（中正路、中正路668巷、建國街、和興街之間）依地籍圖的連棟街屋，高度為示意
+{const add=(x0,x1,z0,z1,h)=>B.push({x:(x0+x1)/2,z:(z0+z1)/2,w:x1-x0,d:z1-z0,h,r:0,m:0});
+ const front=[[-50,-45,12.5],[-45,-39.5,14],[-39.5,-34,11],[-34,-28.5,13.5],[-28.5,-23,11],[-23,-20.6,10]];
+ for(const[a,b,h]of front)add(a,b,-24.5,8.4,h);
+ add(-20.6,-3.9,-24.5,8.4,9.5);              // 大創
+ add(0.8,6.2,-24.5,8.4,11.5);                // 7-ELEVEN 這一間
+ add(6.2,11.5,-12,8.4,13);add(6.2,11.5,-24.5,-12,10);add(11.5,17.5,-24.5,8.4,12);
+ let x=-50;const hs=[11,13,10.5,12,14,11,10,12.5,11,13,10.5,12];let i=0;
+ while(x<17){const w=Math.min(5+((i*7)%3),17.5-x);add(x,x+w,-59,-44,hs[i%12]);add(x,x+w,-44,-28.6,hs[(i+5)%12]);x+=w;i++}}
 const shops=[];
 for(const[a,b,w,r]of segs){if(r.k==='motorway'||r.k==='motorway_link'||r===lane)continue;const L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<5)continue;const ux=(b[0]-a[0])/L,uz=(b[1]-a[1])/L;
  for(const sd of[-1,1]){let u=2;while(u<L-2){const big=r.k==='tertiary'||r.k==='primary';const bw=big?6+R()*5:5+R()*1.6,dp=10+R()*4;const cx=a[0]+ux*(u+bw/2),cz=a[1]+uz*(u+bw/2);const off=w+1.5+dp/2;const x=cx-uz*sd*off,z=cz+ux*sd*off;u+=bw+.25;
-  if(Math.hypot(x,z)>620)continue;const den=.9;if(R()>den)continue;
+  if(Math.hypot(x,z)>620||(x>-52&&x<19&&z>-62&&z<9))continue;const den=.9;if(R()>den)continue;
   let ok=true;for(const q of segs){if(q[0]===a)continue;if(dseg(x,z,q[0],q[1])<q[2]+dp*.42){ok=false;break}}
   if(!ok||hit(x,z,bw))continue;
   let h=big?(R()<.12?24+R()*12:11+R()*8):9+R()*5.5;if(Math.hypot(x-HX,z-HZ)<90)h=Math.min(h,13);B.push({x,z,w:bw,d:dp,h,r:-Math.atan2(uz,ux),m:0});
@@ -88,13 +98,14 @@ const cars=[];for(const q of major){const n=Math.max(1,Math.round(q.L/(q.r.k==='
 const cm=inst(box,cars.map(c=>[0,0,0,1,1,1,0,c.c]));
 const at=(q,u)=>{u=((u%q.L)+q.L)%q.L;let i=1;while(q.d[i]<u)i++;const a=q.r.p[i-1],b=q.r.p[i],f=(u-q.d[i-1])/(q.d[i]-q.d[i-1]||1);return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,Math.atan2(b[1]-a[1],b[0]-a[0])]};
 // POI arcs
-const POI=[['全家便利商店',23,9],['曾漢棋綜合醫院',92,61],['公有市場',-52,116],['草屯國中',201,211],['草屯國小',224,-268],['中山公園',416,-197],['全聯福利中心',-265,410],['草屯站',-297,491]];
+const POI=[['曾漢棋綜合醫院',92,61],['公有市場',-52,116],['草屯國中',201,211],['草屯國小',224,-268],['中山公園',416,-197],['全聯福利中心',-265,410],['草屯站',-297,491]];
 const arcs=POI.map(p=>{const a=new T.Vector3(HX,20,HZ),b=new T.Vector3(p[1],3,p[2]),m=a.clone().add(b).multiplyScalar(.5);m.y=30+a.distanceTo(b)*.16;const g=new T.TubeGeometry(new T.QuadraticBezierCurve3(a,m,b),50,2.6,6);const M=new T.Mesh(g,new T.MeshBasicMaterial({color:0x58d8f5,transparent:true,opacity:.85,blending:T.AdditiveBlending,depthWrite:false}));sc.add(M);
  const dot=new T.Mesh(new T.SphereGeometry(9,14,10),new T.MeshBasicMaterial({color:0x8cf0ff}));dot.position.copy(b);sc.add(dot);return{M,dot,n:g.index.count}});
 const $=i=>document.getElementById(i);
 const INFO={
  '中正路百坪店面':['p1'],
- '全家便利商店':['全家便利商店','就在店面斜對面，直線約 25 公尺。','全家便利商店 草屯 中正路'],
+ '7-ELEVEN':['7-ELEVEN','就在店面東側隔壁，下樓就到。','7-ELEVEN 草屯 中正路 636號'],
+ 'DAISO 大創':['DAISO 大創百貨','大創百貨南投草屯店就在店面西側旁邊，人潮帶動整排店面。','DAISO大創百貨南投草屯店'],
  '曾漢棋綜合醫院':['曾漢棋綜合醫院','綜合醫院，在店面東南側，直線約 110 公尺。','曾漢棋綜合醫院 草屯'],
  '公有市場':['公有市場','草屯公有市場，在店面南側，直線約 130 公尺。','草屯公有市場'],
  '草屯國中':['草屯國中','國民中學，在店面東南側，直線約 290 公尺。','草屯國中'],
@@ -102,14 +113,14 @@ const INFO={
  '中山公園':['中山公園','公園綠地，在店面東北側，直線約 460 公尺。','草屯 中山公園'],
  '全聯福利中心':['全聯福利中心','超市，在店面西南側，直線約 490 公尺。','全聯福利中心 草屯'],
  '草屯站':['草屯站（客運）','客運轉運站，在店面西南側，直線約 570 公尺。','草屯轉運站']};
-const LB=[['g','中正路百坪店面',HX,24,HZ],['r','中正路',-40,2,14],['r','中正路',75,2,15],['r','和興街',23,2,-40],['r','建國街',-12,2,-63],['r','太平路二段',-66,2,71],['r','青雲街',99,2,-25],['r','虎山路',106,2,75],...POI.map(p=>['p',p[0],p[1],14,p[2]])];
+const LB=[['g','中正路百坪店面',HX,24,HZ],['p','7-ELEVEN',3.5,13,-2],['p','DAISO 大創',-12,12,-6],['r','中正路',-40,2,15],['r','中正路',75,2,15],['r','中正路668巷',-32,2,-26.5],['r','和興街',23,2,-40],['r','建國街',-12,2,-63],['r','太平路二段',-66,2,71],['r','青雲街',99,2,-25],['r','虎山路',106,2,75],...POI.map(p=>['p',p[0],p[1],14,p[2]])];
 const labels=LB.map(l=>{const tap=l[0]!=='r',e=document.createElement(tap?'button':'div');e.className='lb '+l[0];if(l[0]==='p')e.appendChild(document.createElement('i'));e.append(l[1]);if(tap)e.onclick=()=>l[0]==='g'?show('p1'):info(l[1]);$('labels').appendChild(e);return{e,k:l[0],n:l[1],v:new T.Vector3(l[2],l[3],l[4]),w:0,h:0}});
 
 const oc=new OrbitControls(cam,$('c'));
 oc.enableDamping=true;oc.dampingFactor=.07;oc.minDistance=40;oc.maxDistance=2400;oc.maxPolarAngle=1.42;oc.rotateSpeed=.7;oc.zoomSpeed=.9;oc.autoRotateSpeed=-.45;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;oc.autoRotate=!still;
 // az, el, dist, target x y z
-const VIEW={home:[24,40,240,HX,6,HZ+6],p1:[-24,36,165,HX,7,HZ+6],p2:[48,40,200,HX,7,HZ+6],p3:[20,58,1500,40,0,100],p4:[8,34,125,HX,7,HZ+8],p5:[28,38,220,HX,7,HZ+6]};
+const VIEW={home:[22,46,230,HX,4,HZ+10],p1:[-26,44,170,HX,5,HZ+10],p2:[46,46,200,HX,5,HZ+10],p3:[20,58,1500,40,0,100],p4:[6,50,140,HX,5,HZ+12],p5:[28,46,215,HX,5,HZ+10]};
 let W=1,H=1,cx=.5,cy=.5,open=null,fly=null,day=0,dayTo=0,arcT=-1,sel=-1;
 const wide=()=>innerWidth>=900;
 function size(){W=innerWidth;H=innerHeight;ren.setPixelRatio(Math.min(devicePixelRatio||1,2));ren.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();labels.forEach(l=>{l.w=l.e.offsetWidth;l.h=l.e.offsetHeight})}

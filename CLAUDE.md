@@ -48,6 +48,6 @@
 - 在 `tianqin/`（網址 /tianqin/），由使用者的 artifact「英倫天琴｜頂樓視野 3 房平車」複製過來，照片已去浮水印，公司網站連結已拿掉。
 - 3D 元件 three.js 0.170 放在 `tianqin/lib/`，不靠外部 CDN。
 - 首頁「李曉盈」介紹下方有入口卡片（`.tq`）。物件賣掉時，要一起拿掉卡片和 `tianqin/`。
-- 中正路店面（物件 7607931，草屯鎮中正路 640 號）在 `zhongzheng/`，由 tianqin 的程式改寫。路網與建物取自 OpenStreetMap（overpass.kumi.systems；overpass-api.de 常連不上），以 640 號為原點、x 向東、z 向南（公尺）。
+- 中正路店面（物件 7607931，草屯鎮中正路 640 號）在 `zhongzheng/`，由 tianqin 的程式改寫。路網與建物取自 OpenStreetMap（overpass.kumi.systems；overpass-api.de 常連不上），以 640 號為原點、x 向東、z 向南（公尺）。店面位置、深度 32.6 米、後臨中正路 668 巷、西鄰大創、東鄰 7-ELEVEN，都依使用者提供的地籍圖修正，同街廓連棟街屋為手動補上。
 - 首頁 3D 卡片放在 `.tqs` 裡，一個物件一張 `.tq`。新做 3D 頁時照同樣方式加一張。
 - 做新的 3D 頁需要的網址：buy.yungching.com.tw（照片與資料）、overpass.kumi.systems（地圖）。
