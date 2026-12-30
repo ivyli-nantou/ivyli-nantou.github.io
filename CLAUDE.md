@@ -44,7 +44,10 @@
 - 首頁上方是「一間房的一天」：拖動太陽滑桿，看陽光從清晨走到晚上。用 canvas 畫在 `index.html`，人物去背照是 `portrait-cut.webp`。
 - 使用者覺得「東西繞著人轉」不優（小島、行星、童話風都試過），不要再用。
 
-## 英倫天琴 3D 看房頁
+## 3D 看房頁（英倫天琴 `tianqin/`、中正路店面 `zhongzheng/`）
 - 在 `tianqin/`（網址 /tianqin/），由使用者的 artifact「英倫天琴｜頂樓視野 3 房平車」複製過來，照片已去浮水印，公司網站連結已拿掉。
 - 3D 元件 three.js 0.170 放在 `tianqin/lib/`，不靠外部 CDN。
 - 首頁「李曉盈」介紹下方有入口卡片（`.tq`）。物件賣掉時，要一起拿掉卡片和 `tianqin/`。
+- 中正路店面（物件 7607931，草屯鎮中正路 640 號）在 `zhongzheng/`，由 tianqin 的程式改寫。路網與建物取自 OpenStreetMap（overpass.kumi.systems；overpass-api.de 常連不上），以 640 號為原點、x 向東、z 向南（公尺）。
+- 首頁 3D 卡片放在 `.tqs` 裡，一個物件一張 `.tq`。新做 3D 頁時照同樣方式加一張。
+- 做新的 3D 頁需要的網址：buy.yungching.com.tw（照片與資料）、overpass.kumi.systems（地圖）。
