@@ -89,7 +89,7 @@ POSTS = {
   desc='南投市文化路英倫天琴 7 樓頂樓 3 房 2 廳 2 衛，建坪 44.35 坪附坡道平面車位，屋齡約 2 年，1,150 萬。',
   tags=['獨家專任', '3 房平車', '南投市'],
   sum='<b>先講結論：南投市文化路 707 巷的 7 層電梯華廈，7 樓頂樓 3 房 2 廳 2 衛，總價 1,150 萬。</b>建坪 44.35 坪、附坡道平面車位，屋齡約 2 年，陽台看得到街區和遠山。',
-  media='<div class="media"><video src="../media/tianqin-loop.mp4" poster="../media/tianqin-loop.jpg" autoplay muted loop playsinline></video></div><p class="cap">3D 示意：社區位置與周邊街廓</p>',
+  media='<div class="media tall"><video src="../media/tianqin-video.mp4" poster="../media/tianqin-video.jpg" controls playsinline preload="none"></video></div><p class="cap">50 秒影片：3D 帶你看社區、行情與生活圈（畫面為示意）</p>',
   body=lambda: (
    sec('📋', '基本資料', kv([('總價', '1,150 萬'), ('樓層', '7 / 7 樓'), ('格局', '3 房 2 廳 2 衛'), ('建坪', '44.35 坪（主＋陽 23.90 坪）'), ('車位', '坡道平面車位'), ('屋齡', '約 2 年'), ('社區', '總戶數 112 戶・地上 7 層')]))
    + sec('📍', '生活圈', kv([('南崗公園', '直線約 310 公尺'), ('南投國中', '直線約 430 公尺'), ('漳和國小', '直線約 550 公尺'), ('南投高中', '直線約 870 公尺'), ('南投交流道', '直線約 1.4 公里')]) + '<p class="note">直線距離為地圖概估，不是步行或行車路線長度。</p>')
