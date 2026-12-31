@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>草屯二坪巷 67 坪大面寬平房｜3D 看房｜李曉盈</title>
+<meta name="description" content="草屯二坪巷 67 坪大面寬平房 3D 互動看房：土地 67.12 坪、建物 25.86 坪、3 房 2 廳 1 衛，前庭側院、庭院停車，668 萬。房產顧問李曉盈 0933-419819。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{--ink:#eaf4ff;--mute:#a4b9d1;--card:#0a1a30e8;--line:#22456a;--sheet:#0a1830f7;--key:#62d9f3;--gold:#ffc46b;--top:#030714;color-scheme:dark}
+body.day{--ink:#10243a;--mute:#4a6078;--card:#ffffffee;--line:#b6c8d8;--sheet:#fbfdfffa;--key:#0a6c8f;--gold:#8f4f00;--top:#d6e6f3;color-scheme:light}
+*{box-sizing:border-box;min-width:0;margin:0}[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:var(--top);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+button,a{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--key);outline-offset:2px}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#shade{position:fixed;inset:0 0 auto;height:210px;background:linear-gradient(var(--top) 30%,transparent);pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="c" aria-label="草屯二坪巷平房周邊 3D 示意地圖"></canvas><div id="shade"></div>
+<style>
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;left:0;top:0;white-space:nowrap;font-size:13px;line-height:1.5;font-weight:500;transition:opacity .2s;pointer-events:auto;border:0;background:none}
+.lb.no{opacity:0;pointer-events:none;visibility:hidden}
+.lb.p{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:5px 11px}.lb i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--key);margin-right:7px;vertical-align:1px}
+.lb.r{color:var(--mute);letter-spacing:2px;text-shadow:0 0 4px var(--top),0 0 4px var(--top);pointer-events:none}
+.lb.g{font-size:17px;font-weight:700;color:#ffc46b;background:#2a1a08ee;border:2px solid #b07a32;border-radius:9px;padding:5px 14px 6px;box-shadow:0 0 22px #ff9a2e55}
+header{position:fixed;left:16px;right:16px;top:14px;pointer-events:none;max-width:460px}
+h1{font-size:34px;font-weight:900;line-height:1.15;letter-spacing:2px}header p{font-size:14px;color:var(--mute)}
+#ch{display:flex;gap:8px;margin-top:10px;transition:opacity .25s}#ch div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:6px 11px 8px;font-size:13px;line-height:1.4;color:var(--mute)}#ch b{display:block;font-size:22px;color:var(--key)}
+#tools{position:fixed;right:12px;top:16px;display:flex;gap:8px}#tools a{display:grid;place-items:center;text-decoration:none;min-height:44px;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:0 14px}#tools button{min-height:44px;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:0 14px}
+@media(max-width:899px){.open #ch{opacity:0}#home{display:none}.open #home{display:none}}
+nav{position:fixed;left:10px;right:10px;bottom:calc(30px + env(safe-area-inset-bottom));display:flex;gap:7px;max-width:560px;margin:auto;z-index:3}
+nav button{flex:1;min-height:48px;padding:0;font-weight:500;background:var(--card);border:1px solid var(--line);border-radius:12px;white-space:nowrap}nav button[aria-pressed=true]{background:var(--key);color:var(--top);border-color:var(--key);font-weight:700}
+#hint{position:fixed;left:0;right:0;bottom:calc(86px + env(safe-area-inset-bottom));text-align:center;font-size:14px;color:var(--ink);text-shadow:0 0 6px var(--top),0 0 6px var(--top);pointer-events:none;transition:opacity .4s}#hint.off,.open #hint{opacity:0}
+#cr{position:fixed;left:0;right:0;bottom:calc(5px + env(safe-area-inset-bottom));text-align:center;font-size:13px;line-height:1.4;color:var(--mute);z-index:3}#cr a{color:inherit}
+#load{position:fixed;inset:0;display:grid;place-items:center;text-align:center;color:var(--mute);pointer-events:none;padding:30px}
+</style>
+<div id="labels"></div>
+<header><h1>二坪巷平房</h1><p>南投縣草屯鎮二坪巷・示意地圖</p><div id="ch"><div><b>668 萬</b>原 698 萬</div><div><b>67 坪</b>前庭側院</div><div><b>10 米</b>面寬・6 米路</div></div></header>
+<div id="tools"><a id="back" href="../">← 回首頁</a><button id="home" type="button">回到房子</button><button id="day" type="button">切換白天</button></div>
+<div id="load">3D 地圖載入中…</div>
+<div id="hint">拖曳旋轉・兩指縮放・點地標看說明</div>
+<style>
+.pn{position:fixed;left:0;right:0;bottom:0;height:56%;overflow-y:auto;overscroll-behavior:contain;background:var(--sheet);border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:0 18px 104px;transform:translateY(102%);visibility:hidden;transition:transform .38s cubic-bezier(.2,.8,.2,1),visibility 0s .38s;z-index:2}
+.pn.on{transform:none;visibility:visible;transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+@media(max-width:899px){.open::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(92px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--sheet) 14px);z-index:2}}
+@media(min-width:900px){.pn{left:auto;right:0;top:0;width:460px;height:auto;border-radius:0;border-left:1px solid var(--line);border-top:0;transform:translateX(102%);padding:0 28px 40px}.open #tools{right:476px}.open nav{right:470px}.open #cr{right:460px}}
+.pn>div:first-child{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;background:var(--sheet);padding:12px 0 6px;z-index:2}h2{font-size:22px;font-weight:700}.x{width:44px;height:44px;border:0;background:none;font-size:22px;margin-right:-10px}
+dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;margin-top:8px}dl div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid var(--line);padding:8px 0}dl .w{grid-column:1/3}dt{color:var(--mute);font-size:14px;white-space:nowrap}dd{font-weight:500;text-align:right}
+.src{font-size:13px;color:var(--mute);margin-top:14px}.big{font-size:48px;font-weight:700;line-height:1.15;color:var(--key)}.big small{font-size:15px;font-weight:400;color:var(--ink);margin-left:8px}
+.bar{position:relative;height:5px;border-radius:3px;background:linear-gradient(90deg,#2b56a8,var(--key));margin:38px 0 8px}.bar i{position:absolute;left:90.1%;top:-7px;width:3px;height:19px;background:var(--gold)}.bar em{position:absolute;left:90.1%;top:-32px;transform:translateX(-60%);font-style:normal;font-size:14px;font-weight:700;color:var(--gold);white-space:nowrap}
+.mm{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}h3{font-size:16px;color:var(--key);margin:16px 0 4px}
+.ds{display:block;width:100%;text-align:left;background:none;border:0;padding:8px 0 9px}.ds span{display:flex;justify-content:space-between;font-weight:500}.ds em{font-style:normal;font-weight:400;font-size:14px;color:var(--mute)}.ds u{display:block;height:4px;border-radius:2px;background:var(--line);margin-top:5px}.ds u b{display:block;height:4px;border-radius:2px;background:var(--key)}
+#roll{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:14px;scrollbar-width:none;background:var(--line)}#roll::-webkit-scrollbar{display:none}figure{flex:0 0 100%;scroll-snap-align:start;position:relative}figure img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}figcaption{position:absolute;left:0;bottom:0;background:#071226e0;color:#fff;font-weight:700;padding:4px 14px 6px;border-radius:0 12px 0 0}
+.ct{display:flex;align-items:center;justify-content:space-between;margin:6px 0 2px}.ct button{min-width:88px;min-height:44px;background:none;border:1px solid var(--line);border-radius:12px}
+.pr{display:flex;align-items:baseline;justify-content:space-between;margin-top:8px}.pr b{font-size:46px;font-weight:900;line-height:1.2;color:var(--gold)}.pr b small{font-size:22px;margin-left:3px}.pr span{font-weight:700}
+.go{display:flex;gap:10px;margin:14px 0}.go>*{flex:1;min-height:50px;display:grid;place-items:center;text-decoration:none;border-radius:13px;font-weight:700;border:1px solid var(--line);background:none}.go .m{background:#ffc46b;color:#1d1002;border-color:#ffc46b}
+.who{font-size:21px;font-weight:900;color:var(--gold);user-select:text}.co{font-weight:700;margin-top:8px}.li{color:var(--mute);font-size:15px;margin-top:8px}ul{padding-left:1.2em;margin-top:10px}
+</style>
+<section class="pn" id="p1" aria-label="房屋資料"><div><h2>房屋資料</h2><button class="x" type="button" aria-label="關閉">✕</button></div><p>草屯二坪巷的單層平房，面寬約 10 米，有專屬前庭和側院，車子可以停在自家庭院。全平面動線，不用爬樓梯。</p><dl><div><dt>土地</dt><dd>67.12 坪</dd></div><div><dt>建物</dt><dd>25.86 坪</dd></div><div><dt>格局</dt><dd>3 房 2 廳 1 衛</dd></div><div><dt>樓層</dt><dd>1 / 1 樓平房</dd></div><div><dt>屋齡</dt><dd>約 47.4 年</dd></div><div><dt>面寬</dt><dd>約 10 米</dd></div><div><dt>深度</dt><dd>約 18 米</dd></div><div><dt>車位</dt><dd>庭院停車</dd></div><div class="w"><dt>臨路</dt><dd>門前約 6 米巷道，往南接二坪巷 36 弄</dd></div><div class="w"><dt>分區</dt><dd>山坡地保育區・登記用途住家用</dd></div><div class="w"><dt>適合</dt><dd>長輩養老、喜歡庭院生活、想種花養毛小孩的家庭</dd></div></dl><p class="src">土地範圍依地籍圖大略繪製，建物位置為示意。坪數與現況以權狀及現場為準。</p></section>
+<section class="pn" id="p2" aria-label="價格"><div><h2>價格試算</h2><button class="x" type="button" aria-label="關閉">✕</button></div><p class="big">668<small>萬　原開價 698 萬</small></p><dl><div><dt>降幅</dt><dd>30 萬</dd></div><div><dt>土地</dt><dd>67.12 坪</dd></div><div><dt>土地單價</dt><dd>約 9.95 萬/坪</dd></div><div><dt>建物單價</dt><dd>約 25.83 萬/坪</dd></div></dl><h3>這組數字要怎麼看</h3><p>單價是總價分別除以土地 67.12 坪、建物 25.86 坪，不是實價登錄行情。</p><p>山坡地保育區的建築與使用有相關規定，增建或改建前請先確認。</p><p class="src">資料依物件說明整理，以權狀及現場為準。</p></section>
+<section class="pn" id="p3" aria-label="生活圈"><div><h2>生活圈</h2><button class="x" type="button" aria-label="關閉">✕</button></div><p>點選地點，鏡頭會帶您過去。</p><div id="ds"></div><p class="src">距離為房子到各點的直線概估，不是步行或行車路線長度。</p></section>
+<section class="pn" id="p4" aria-label="物件"><div><h2>67 坪大面寬平房</h2><button class="x" type="button" aria-label="關閉">✕</button></div><div id="roll" tabindex="0" aria-label="物件照片"><figure><img src="photo-17.jpg" alt="平房外觀"><figcaption>平房外觀</figcaption></figure><figure><img src="photo-01.jpg" alt="外觀與前庭" loading="lazy"><figcaption>外觀與前庭</figcaption></figure><figure><img src="photo-13.jpg" alt="前庭可停車" loading="lazy"><figcaption>前庭可停車</figcaption></figure><figure><img src="photo-06.jpg" alt="大門與車棚" loading="lazy"><figcaption>大門與車棚</figcaption></figure><figure><img src="photo-14.jpg" alt="玄關" loading="lazy"><figcaption>玄關</figcaption></figure><figure><img src="photo-08.jpg" alt="客廳" loading="lazy"><figcaption>客廳</figcaption></figure><figure><img src="photo-11.jpg" alt="客廳（AI 模擬室內清空）" loading="lazy"><figcaption>客廳（AI 模擬室內清空）</figcaption></figure><figure><img src="photo-09.jpg" alt="客廳" loading="lazy"><figcaption>客廳</figcaption></figure><figure><img src="photo-03.jpg" alt="臥室（AI 模擬室內清空）" loading="lazy"><figcaption>臥室（AI 模擬室內清空）</figcaption></figure><figure><img src="photo-05.jpg" alt="臥室（AI 模擬室內清空）" loading="lazy"><figcaption>臥室（AI 模擬室內清空）</figcaption></figure><figure><img src="photo-07.jpg" alt="廚房（AI 模擬室內清空）" loading="lazy"><figcaption>廚房（AI 模擬室內清空）</figcaption></figure><figure><img src="photo-04.jpg" alt="側院" loading="lazy"><figcaption>側院</figcaption></figure><figure><img src="photo-15.jpg" alt="側院" loading="lazy"><figcaption>側院</figcaption></figure><figure><img src="photo-10.jpg" alt="後院" loading="lazy"><figcaption>後院</figcaption></figure><figure><img src="photo-16.jpg" alt="後院" loading="lazy"><figcaption>後院</figcaption></figure><figure><img src="photo-12.jpg" alt="門前巷道" loading="lazy"><figcaption>門前巷道</figcaption></figure><figure><img src="photo-18.jpg" alt="附近街景" loading="lazy"><figcaption>附近街景</figcaption></figure><figure><img src="photo-02.jpg" alt="格局示意圖" loading="lazy"><figcaption>格局示意圖</figcaption></figure></div><div class="ct"><button id="pv" type="button">上一張</button><span id="no">1 / 18</span><button id="nx" type="button">下一張</button></div>
+<div class="pr"><b>668<small>萬</small></b><span>前庭側院・庭院停車</span></div><dl><div><dt>土地</dt><dd>67.12 坪</dd></div><div><dt>建物</dt><dd>25.86 坪</dd></div><div><dt>格局</dt><dd>3 房 2 廳 1 衛</dd></div><div><dt>屋齡</dt><dd>約 47.4 年</dd></div></dl><p class="src">物件編號 7246994。標示 AI 模擬的照片為室內清空示意，格局圖未依實際比例，資料以現場為準。</p></section>
+<section class="pn" id="p5" aria-label="聯絡"><div><h2>歡迎預約賞屋</h2><button class="x" type="button" aria-label="關閉">✕</button></div><p class="who">房產顧問：李曉盈 <a href="tel:0933419819" style="color:inherit">0933-419819</a></p><div class="go"><a class="m" href="tel:0933419819">撥打電話</a><button id="copy" type="button">複製電話</button></div><p class="co">全長鴻不動產有限公司<br>永慶不動產草屯幸福加盟店</p><p class="li">經紀人（112）投縣字第00253號<br>營業員李曉盈（101）登字第213472號<br>營業員李明杰（109）登字第379220號</p></section>
+<section class="pn" id="p6" aria-label="地點說明"><div><h2 id="it"></h2><button class="x" type="button" aria-label="關閉">✕</button></div><p id="ix"></p><div class="go"><a id="ig" href="https://www.google.com/maps">在 Google 地圖打開</a></div></section>
+<nav aria-label="資訊"><button type="button" data-p="p1">房屋</button><button type="button" data-p="p2">價格</button><button type="button" data-p="p3">生活圈</button><button type="button" data-p="p4">物件</button><button type="button" data-p="p5">聯絡</button></nav>
+<div id="cr">車流、周邊建物與樹木為示意・路網 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></div>
+<script>{const D=[['神興宮','約 70 m',70,1],['土城國小','約 690 m',690,1],['豐城派出所','約 730 m',730,1],['坪頂國小','約 1.2 km',1220,1],['7-ELEVEN','約 2 km',1960,1],['鳥嘴潭人工湖','約 2.8 km',2830,1],['九九峰生態藝術園區','約 3.2 km',3170,1],['東草屯交流道','約 4 km',3970,1]];
+document.getElementById('ds').innerHTML=D.map(d=>{const g=d[3]?'button':'div';return `<${g} class="ds" ${d[3]?`type="button" data-poi="${d[0]}"`:''}><span>${d[0]}<em>${d[1]}</em></span><u><b style="width:${d[2]/40}%"></b></u></${g}>`}).join('');
+addEventListener('unhandledrejection',()=>{const l=document.getElementById('load');l.hidden=false;l.textContent='3D 地圖無法在這台裝置載入，請換用其他瀏覽器開啟。'});}</script>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/controls/OrbitControls.js":"./lib/OrbitControls.js"}}</script>
+<script type="module" src="./scene.js"></script>
+</body></html>

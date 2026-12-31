@@ -43,7 +43,7 @@
 ## 曉盈快訊（首頁最上方）
 - 跑馬燈 `.tk`：自動從 `listings.js` 取前 8 件新上架和降價物件，點了打開物件介紹（`window.openListing`）。不用手動維護。
 - 輪播 `.bn`：每則一張投影片，背景是 3D 頁錄的 12 秒循環短片（`news/media/*-loop.mp4`），6 秒自動換、可左右滑。
-- 點進去是一頁式說明 `news/<slug>/`，由 `python3 tools/make_news.py` 產生（改內容就改這支程式再執行）。目前有 tianwei、zhongzheng、tianqin、sell（賣房 4 件事）。
+- 點進去是一頁式說明 `news/<slug>/`，由 `python3 tools/make_news.py` 產生（改內容就改這支程式再執行）。目前有 tianwei、erping、zhongzheng、tianqin、sell（賣房 4 件事）。
 - 物件賣掉時，要拿掉輪播投影片、`news/<slug>/` 和 make_news.py 裡的那一筆。
 
 ## 底部分頁列
@@ -53,11 +53,12 @@
 - 首頁上方是「一間房的一天」：拖動太陽滑桿，看陽光從清晨走到晚上。用 canvas 畫在 `index.html`，人物去背照是 `portrait-cut.webp`。
 - 使用者覺得「東西繞著人轉」不優（小島、行星、童話風都試過），不要再用。
 
-## 3D 看房頁（英倫天琴 `tianqin/`、中正路店面 `zhongzheng/`、三豐路農舍 `tianwei/`）
+## 3D 看房頁（英倫天琴 `tianqin/`、中正路店面 `zhongzheng/`、三豐路農舍 `tianwei/`、二坪巷平房 `erping/`）
 - 在 `tianqin/`（網址 /tianqin/），由使用者的 artifact「英倫天琴｜頂樓視野 3 房平車」複製過來，照片已去浮水印，公司網站連結已拿掉。
 - 3D 元件 three.js 0.170 放在 `tianqin/lib/`，不靠外部 CDN。
 - 首頁「李曉盈」介紹下方有入口卡片（`.tq`）。物件賣掉時，要一起拿掉卡片和 `tianqin/`。
 - 中正路店面（物件 7607931，草屯鎮中正路 640 號）在 `zhongzheng/`，由 tianqin 的程式改寫。路網與建物取自 OpenStreetMap（overpass.kumi.systems；overpass-api.de 常連不上），以 640 號為原點、x 向東、z 向南（公尺）。店面位置、深度 32.6 米、後臨中正路 668 巷、西鄰大創、東鄰 7-ELEVEN，都依使用者提供的地籍圖修正，同街廓連棟街屋為手動補上。
 - 田尾三豐路農舍（物件 7619374，彰化縣田尾鄉三豐路，土地 775 坪、2 筆地號）在 `tianwei/`，由 zhongzheng 改寫。原點是鳳田路 285 巷轉角（紅色地號三豐段 1057 的西角），土地範圍 `LOT` 依使用者給的地籍圖（43.7/39.4/20.6+11.5/34.2 米）。周邊工廠、溫室位置依空照圖，農田與樹木為示意。
+- 草屯二坪巷平房（物件 7246994，新南埔段 468 地號，土地 67.12 坪）在 `erping/`，由 tianwei 改寫。OSM 沒有二坪巷路名，用神興宮和路型對照地籍圖定位；原點是二坪巷 36 弄西側南北向道路與東西向 36 弄的交叉口。東側 6 米巷道與同街廓鄰房為手動補上。
 - 首頁 3D 卡片放在 `.tqs` 裡，一個物件一張 `.tq`。新做 3D 頁時照同樣方式加一張。
 - 做新的 3D 頁需要的網址：buy.yungching.com.tw（照片與資料）、overpass.kumi.systems（地圖）。
