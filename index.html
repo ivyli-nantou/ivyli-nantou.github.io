@@ -59,7 +59,7 @@ a{color:inherit}
 .tk{display:flex;align-items:stretch;background:var(--card);border-bottom:1px solid var(--line);font-size:14px;overflow:hidden}
 .tk b{flex:none;display:flex;align-items:center;padding:0 12px;background:#c9a15a;color:#1d1405;font-weight:800;letter-spacing:.04em;z-index:1}
 .tk .rl{flex:1;overflow:hidden;position:relative;mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
-.tk .mv{display:inline-flex;white-space:nowrap;animation:tk 60s linear infinite;padding:8px 0}
+.tk .mv{display:inline-flex;white-space:nowrap;animation:tk var(--d,60s) linear infinite!important;padding:8px 0}
 .tk .mv:hover{animation-play-state:paused}
 .tk button{border:0;background:none;font:inherit;color:var(--ink);padding:0 18px 0 0;cursor:pointer}
 .tk button em{font-style:normal;font-weight:800;margin-right:6px;color:var(--accent)}
@@ -92,7 +92,7 @@ a{color:inherit}
 .bn .dots button.on{width:22px;background:var(--brand)}
 .bn .ar{position:absolute;z-index:2;top:50%;margin-top:-34px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#0b1626;font-size:18px;cursor:pointer;display:none}
 @media (hover:hover) and (min-width:760px){.bn .ar{display:block}.bn .ar.l{left:2px}.bn .ar.r{right:2px}}
-@media (prefers-reduced-motion:reduce){.tk .mv{animation:none;overflow-x:auto}.bn .sell .who,.bn .sell .sp,.bn .badge i{animation:none}}
+@media (prefers-reduced-motion:reduce){.bn .sell .who,.bn .sell .sp,.bn .badge i{animation:none}}
 </style>
 <div class="tk" aria-label="曉盈快訊"><b>曉盈快訊</b><div class="rl"><div class="mv" id="tkmv"></div></div></div>
 <section class="bnw" aria-label="最新公告">
@@ -119,7 +119,7 @@ a{color:inherit}
 (function(){
   var vp=document.getElementById('bnvp'),sl=[].slice.call(vp.querySelectorAll('.sl')),dots=document.getElementById('bndots'),i=0,tm=null,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
   sl.forEach(function(s,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','第 '+(k+1)+' 則');b.onclick=function(){go(k);};dots.appendChild(b);});
-  function play(s){var v=s.querySelector('video');if(!v)return;if(!v.src)v.src=v.dataset.src;if(!still){var p=v.play();if(p)p.catch(function(){});}}
+  function play(s){var v=s.querySelector('video');if(!v)return;if(!v.src)v.src=v.dataset.src;var p=v.play();if(p)p.catch(function(){});}
   function go(k){sl[i].classList.remove('on');var v=sl[i].querySelector('video');if(v)v.pause();i=(k+sl.length)%sl.length;sl[i].classList.add('on');play(sl[i]);
     [].forEach.call(dots.children,function(d,n){d.classList.toggle('on',n===i);});restart();}
   function restart(){clearInterval(tm);tm=setInterval(function(){go(i+1);},6000);}
@@ -138,7 +138,7 @@ a{color:inherit}
     if(!it.length){mv.parentNode.parentNode.hidden=true;return;}
     var h=it.map(function(a){var x=a[2],t=a[0]==='降價'?'原 '+m(x.o)+' → '+m(x.p)+' 萬':m(x.p)+' 萬';
       var e=document.createElement('button');e.type='button';e.dataset.id=x.id;e.innerHTML='<em class="'+a[1]+'"></em>';e.firstChild.textContent=a[0];e.appendChild(document.createTextNode(x.n+'｜'+t));return e.outerHTML;}).join('');
-    mv.innerHTML=h+h;mv.style.animationDuration=Math.max(30,it.length*7)+'s';
+    mv.innerHTML=h+h;mv.style.setProperty('--d',Math.max(30,it.length*7)+'s');
     mv.addEventListener('click',function(e){var b=e.target.closest('button');if(b&&window.openListing)window.openListing(b.dataset.id);});
   });
 })();
