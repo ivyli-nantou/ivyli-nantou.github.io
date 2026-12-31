@@ -55,6 +55,92 @@ a{color:inherit}
 </header>
 
 <style>
+/* 曉盈快訊：跑馬燈＋短影音輪播，點進去是一頁式說明（news/） */
+.tk{display:flex;align-items:stretch;background:var(--card);border-bottom:1px solid var(--line);font-size:14px;overflow:hidden}
+.tk b{flex:none;display:flex;align-items:center;padding:0 12px;background:#c9a15a;color:#1d1405;font-weight:800;letter-spacing:.04em;z-index:1}
+.tk .rl{flex:1;overflow:hidden;position:relative;mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
+.tk .mv{display:inline-flex;white-space:nowrap;animation:tk 60s linear infinite;padding:8px 0}
+.tk .mv:hover{animation-play-state:paused}
+.tk button{border:0;background:none;font:inherit;color:var(--ink);padding:0 18px 0 0;cursor:pointer}
+.tk button em{font-style:normal;font-weight:800;margin-right:6px;color:var(--accent)}
+.tk button em.cut{color:#0a7f5a}
+@keyframes tk{to{transform:translateX(-50%)}}
+.bnw{background:linear-gradient(180deg,var(--card),var(--bg));padding:12px 0 6px}
+.bn{position:relative;max-width:720px;margin:0 auto;padding:0 14px}
+.bn .vp{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/10.5;background:#0b1626;box-shadow:0 8px 26px rgba(10,30,40,.18)}
+.bn .sl{position:absolute;inset:0;display:block;color:#fff;text-decoration:none;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+.bn .sl.on{opacity:1;visibility:visible}
+.bn video,.bn .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bn .sl::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,12,26,.86) 0%,rgba(4,12,26,.55) 48%,rgba(4,12,26,0) 78%)}
+.bn .tx{position:absolute;z-index:1;left:18px;right:30%;top:16px;bottom:16px;display:flex;flex-direction:column;justify-content:center}
+.bn .kk{font-size:12.5px;font-weight:700;color:#ffd89a;letter-spacing:.06em;margin:0 0 4px}
+.bn h2{font:800 clamp(22px,6.4vw,34px)/1.22 var(--body);margin:0 0 6px;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.bn .sb{font-size:clamp(13px,3.6vw,16px);margin:0 0 12px;color:#e3ecf5}
+.bn .go{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 16px;border-radius:99px;background:#ffc46b;color:#1d1002;font-weight:800;font-size:14.5px}
+.bn .pr{font-family:var(--display);color:#ffc46b;font-weight:700}
+.bn .badge{position:absolute;z-index:1;right:10px;top:10px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:rgba(0,0,0,.45);color:#fff;backdrop-filter:blur(4px)}
+.bn .badge i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff5a4d;margin-right:6px;vertical-align:1px;animation:rec 1.4s infinite}
+@keyframes rec{50%{opacity:.25}}
+.bn .sell{background:radial-gradient(120% 90% at 85% 30%,#f6dfb4 0%,#e9c487 40%,#b98a3e 100%)}
+.bn .sell::after{background:linear-gradient(90deg,rgba(40,24,4,.82) 0%,rgba(40,24,4,.45) 52%,rgba(40,24,4,0) 75%)}
+.bn .sell .who{position:absolute;right:4%;bottom:0;height:96%;width:auto;animation:fl 6s ease-in-out infinite}
+.bn .sell .sp{position:absolute;border-radius:50%;background:#fff8e6;opacity:.7;animation:tw 3s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-6px)}}
+@keyframes tw{50%{opacity:.1;transform:scale(.4)}}
+.bn .dots{display:flex;justify-content:center;gap:7px;margin-top:10px}
+.bn .dots button{width:8px;height:8px;border-radius:99px;border:0;padding:0;background:var(--line);transition:width .3s,background .3s;cursor:pointer}
+.bn .dots button.on{width:22px;background:var(--brand)}
+.bn .ar{position:absolute;z-index:2;top:50%;margin-top:-34px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#0b1626;font-size:18px;cursor:pointer;display:none}
+@media (hover:hover) and (min-width:760px){.bn .ar{display:block}.bn .ar.l{left:2px}.bn .ar.r{right:2px}}
+@media (prefers-reduced-motion:reduce){.tk .mv{animation:none;overflow-x:auto}.bn .sell .who,.bn .sell .sp,.bn .badge i{animation:none}}
+</style>
+<div class="tk" aria-label="曉盈快訊"><b>曉盈快訊</b><div class="rl"><div class="mv" id="tkmv"></div></div></div>
+<section class="bnw" aria-label="最新公告">
+  <div class="bn" id="bn">
+    <div class="vp" id="bnvp">
+      <a class="sl on" href="news/tianwei/"><video data-src="news/media/tianwei-loop.mp4" poster="news/media/tianwei-loop.jpg" muted loop playsinline preload="none"></video><span class="badge"><i></i>3D 短影音</span>
+        <div class="tx"><p class="kk">田尾・獨家專任</p><h2>68 米大面寬<br>雙面路農舍</h2><p class="sb">土地 775 坪・<span class="pr">1,396 萬</span></p><span class="go">看說明 ›</span></div></a>
+      <a class="sl" href="news/zhongzheng/"><video data-src="news/media/zhongzheng-loop.mp4" poster="news/media/zhongzheng-loop.jpg" muted loop playsinline preload="none"></video><span class="badge"><i></i>3D 短影音</span>
+        <div class="tx"><p class="kk">草屯中正路・出租中</p><h2>大創旁<br>百坪旗艦店面</h2><p class="sb">建物 152.9 坪・<span class="pr">2,680 萬</span></p><span class="go">看說明 ›</span></div></a>
+      <a class="sl" href="news/tianqin/"><video data-src="news/media/tianqin-loop.mp4" poster="news/media/tianqin-loop.jpg" muted loop playsinline preload="none"></video><span class="badge"><i></i>3D 短影音</span>
+        <div class="tx"><p class="kk">南投市文化路</p><h2>頂樓視野<br>3 房平車</h2><p class="sb">屋齡約 2 年・<span class="pr">1,150 萬</span></p><span class="go">看說明 ›</span></div></a>
+      <a class="sl sell" href="news/sell/"><span class="sp" style="left:58%;top:18%;width:8px;height:8px"></span><span class="sp" style="left:72%;top:64%;width:6px;height:6px;animation-delay:1s"></span><span class="sp" style="left:90%;top:14%;width:7px;height:7px;animation-delay:2s"></span><img class="who" src="portrait-cut.webp" alt="" width="299" height="689">
+        <div class="tx"><p class="kk">草屯・南投 賣房</p><h2>想賣房子？<br>先搞懂 4 件事</h2><p class="sb">行情、文件、委託，曉盈陪你談</p><span class="go">看說明 ›</span></div></a>
+    </div>
+    <button class="ar l" type="button" aria-label="上一則">‹</button><button class="ar r" type="button" aria-label="下一則">›</button>
+    <div class="dots" id="bndots"></div>
+  </div>
+</section>
+<script>
+(function(){
+  var vp=document.getElementById('bnvp'),sl=[].slice.call(vp.querySelectorAll('.sl')),dots=document.getElementById('bndots'),i=0,tm=null,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  sl.forEach(function(s,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','第 '+(k+1)+' 則');b.onclick=function(){go(k);};dots.appendChild(b);});
+  function play(s){var v=s.querySelector('video');if(!v)return;if(!v.src)v.src=v.dataset.src;if(!still){var p=v.play();if(p)p.catch(function(){});}}
+  function go(k){sl[i].classList.remove('on');var v=sl[i].querySelector('video');if(v)v.pause();i=(k+sl.length)%sl.length;sl[i].classList.add('on');play(sl[i]);
+    [].forEach.call(dots.children,function(d,n){d.classList.toggle('on',n===i);});restart();}
+  function restart(){clearInterval(tm);if(!still)tm=setInterval(function(){go(i+1);},6000);}
+  document.querySelector('#bn .ar.l').onclick=function(){go(i-1);};document.querySelector('#bn .ar.r').onclick=function(){go(i+1);};
+  var x0=null,moved=false;vp.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;moved=false;},{passive:true});
+  vp.addEventListener('touchmove',function(e){if(x0!==null&&Math.abs(e.touches[0].clientX-x0)>12)moved=true;},{passive:true});
+  vp.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));});
+  vp.addEventListener('click',function(e){if(moved){e.preventDefault();moved=false;}},true);
+  document.addEventListener('visibilitychange',function(){var v=sl[i].querySelector('video');if(document.hidden){clearInterval(tm);if(v)v.pause();}else{play(sl[i]);restart();}});
+  go(0);
+  // 跑馬燈：最新上架與降價物件（自動跟著 listings.js 更新）
+  addEventListener('DOMContentLoaded',function(){
+    var L=window.LISTINGS||[],it=[],mv=document.getElementById('tkmv'),m=function(n){return Number(n).toLocaleString('zh-TW');};
+    L.slice(0,8).forEach(function(x){it.push(['新上架','',x]);});
+    L.filter(function(x){return x.o&&x.o>x.p;}).slice(0,4).forEach(function(x){it.push(['降價','cut',x]);});
+    if(!it.length){mv.parentNode.parentNode.hidden=true;return;}
+    var h=it.map(function(a){var x=a[2],t=a[0]==='降價'?'原 '+m(x.o)+' → '+m(x.p)+' 萬':m(x.p)+' 萬';
+      var e=document.createElement('button');e.type='button';e.dataset.id=x.id;e.innerHTML='<em class="'+a[1]+'"></em>';e.firstChild.textContent=a[0];e.appendChild(document.createTextNode(x.n+'｜'+t));return e.outerHTML;}).join('');
+    mv.innerHTML=h+h;mv.style.animationDuration=Math.max(30,it.length*7)+'s';
+    mv.addEventListener('click',function(e){var b=e.target.closest('button');if(b&&window.openListing)window.openListing(b.dataset.id);});
+  });
+})();
+</script>
+
+<style>
 /* 首頁「一間房的一天」：拖動太陽，看陽光怎麼走進房間 */
 .hero{background:var(--bg)}
 .room{position:relative;height:clamp(330px,46svh,390px);overflow:hidden;color:#17302f;transition:color .35s}
@@ -423,6 +509,7 @@ section.blk{padding:38px 0}
   document.getElementById('flt-sort').addEventListener('change',function(e){st.sort=e.target.value;reset();});
   var tq;document.getElementById('flt-q').addEventListener('input',function(e){clearTimeout(tq);tq=setTimeout(function(){st.q=e.target.value;reset();},200);});
   document.getElementById('more-btn').addEventListener('click',function(){st.shown+=PAGE;render();});
+  window.openListing=function(id){for(var k=0;k<D.length;k++)if(D[k].id===id)return openSheet(D[k]);};
   function openSheet(x){
     lastFocus=document.activeElement;
     var rows=[['總價',money(x.p)+' 萬'],['類型',x.k]];
