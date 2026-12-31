@@ -6,7 +6,7 @@ const MAP={roads:REC.filter(q=>q.t==='road'),b:REC.filter(q=>q.t==='building')};
 let s=7;const R=()=>{s=(s*16807)%2147483647;return s/2147483647};
 const ren=new T.WebGLRenderer({canvas:document.getElementById('c'),antialias:true});
 ren.outputColorSpace=T.LinearSRGBColorSpace;
-const sc=new T.Scene(),cam=new T.PerspectiveCamera(38,1,2,3600);
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(38,1,2,12000);
 const U={t:{value:0},F:{value:1},Y:{value:0}};
 const FOG='uniform float F,Y;vec3 fog(vec3 c,float d){float f=smoothstep(330.*F,1050.*F,d);return mix(c,mix(vec3(.012,.027,.08),vec3(.76,.86,.95),Y),f);}';
 // ground
@@ -92,7 +92,7 @@ inst(box,shops.flatMap(q=>[[q[0],1.5,q[1],q[2],2.8,.5,q[3],'#d9a868'],[q[0],3.9,
 let FIELD=null;const TREE=new T.MeshLambertMaterial({flatShading:true});
 // 周邊農田（示意）
 {const fd=[];const FC=['#3d7a3a','#4f8f3e','#6b9b45','#8aa34e','#5c7f3a','#a38b55'];let n=0,t=0;
- while(n<900&&t++<20000){const x=HX-1000+R()*2000,z=HZ-1000+R()*2000;if(Math.hypot(x-HX,z-HZ)>1000)continue;const w=18+R()*30,d=30+R()*50,r=-.69+(R()<.5?0:Math.PI/2);
+ while(n<2600&&t++<40000){const x=HX-2400+R()*4800,z=HZ-2400+R()*4800;if(Math.hypot(x-HX,z-HZ)>2400)continue;const far=Math.hypot(x-HX,z-HZ)>900?1.8:1,w=(18+R()*30)*far,d=(30+R()*50)*far,r=-.69+(R()<.5?0:Math.PI/2);
   if(inLot(x,z,32))continue;if(B.some(b=>Math.hypot(b.x-x,b.z-z)<Math.max(b.w,b.d)*.6+12))continue;if(segs.some(q=>dseg(x,z,q[0],q[1])<q[2]+10))continue;
   fd.push([x,.12,z,w,.2,d,r,FC[R()*6|0]]);n++}
  const m=inst(new T.BoxGeometry(1,1,1),fd,new T.MeshLambertMaterial({transparent:true,opacity:.55}));FIELD=m}
