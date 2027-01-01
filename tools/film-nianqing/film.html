@@ -1,0 +1,5 @@
+<!DOCTYPE html><meta charset=utf8><link rel=stylesheet href=font/500.css><link rel=stylesheet href=font/700.css><link rel=stylesheet href=font/900.css><canvas id=o></canvas><div id=chars hidden></div>
+<script type=importmap>{"imports":{"three":"./three.module.min.js","three/addons/":"./jsm/"}}</script><script type=module>
+const d=await(await fetch('tl.json')).json();document.getElementById('chars').textContent=await(await fetch('film.js')).text()+JSON.stringify(d.sub)+'年輕貴族';
+const {film}=await import('./film.js');const f=await film(d.tl,d.sub);window.dur=f.dur;
+window.grab=t=>{f.draw(t);return f.C.toDataURL('image/jpeg',.95).slice(23)};window.ok=1</script>
