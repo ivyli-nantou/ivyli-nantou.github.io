@@ -74,7 +74,7 @@
 - `world.js` 社區外觀（依使用者照片）和周邊；`room.js` 室內（依格局圖）；`film.js` 分鏡、字幕、資料；`rend.js` 逐格算圖；`mix.py` 旁白時間與混音；`mus.py` 自製音樂。
 - 重做時要另外準備：three 0.170（npm）、字型 `@fontsource/noto-sans-tc`、物件照片（從永慶頁面抓）。旁白錄音不放進 repo。
 - 路網、建物來自 Overture Maps（`overturemaps-us-west-2.s3.us-west-2.amazonaws.com`，用 pyarrow 讀），連不上 overpass 時可以用這個。
-- 附近的「草屯二交流道」是中投公路，直線約 660 公尺；國道 3 號草屯交流道約 2 公里。
+- 附近的交流道寫「中投公路交流道 約 660 m」（台 63），國道 3 號草屯交流道約 2 公里分開寫。**不要寫「草屯二交流道」**：那是地圖資料的名稱，使用者說是錯的。地圖上的地名要用當地人的講法。
 - 旁白念不準、要避開的詞：開闊、臥室、閱覽室、餐廳、連著、外牆、方便。錄音和算圖不要同時跑，會慢很多。
 - 英文歌版配樂：使用者要輕快英文歌，用 Josh Woodward〈Already There〉（CC BY 3.0，可商用，但一定要標示作者；片尾畫面已加，貼文也要寫）。混音是 `mix2.py`，人聲版和無人聲版完全對齊，歌曲音量全程固定（比旁白低約 11 dB）。使用者不喜歡歌聲隨旁白忽大忽小，不要做閃避。
 - 找可商用的英文歌：Hugging Face `benjamin-paine/free-music-archive-full`（看 license 和 allow_commercial_use；高音質）。Mixkit 幾乎都是純音樂。不要用流行歌。
