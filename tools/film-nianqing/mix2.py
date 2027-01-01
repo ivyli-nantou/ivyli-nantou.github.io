@@ -4,10 +4,16 @@ S0=13.55;n=int(t*SR);a=int(S0*SR);voc=sf.read('mk/voc.wav')[0][a:a+n];ins=sf.rea
 v=np.zeros(n)
 for s,y in V:
     i=int(s*SR);y=y[:n-i];v[i:i+len(y)]+=y
-k=int(.30*SR);w=np.hanning(k);w/=w.sum();on=np.zeros(n)
-for s,y in V:on[max(0,int((s-.05)*SR)):int((s+len(y)/SR+.03)*SR)]=1
-on=np.clip(np.convolve(on,w,'same'),0,1)
-vox=voc-ins;m=ins*(.50-.33*on)[:,None]+vox*(.55-.42*on)[:,None]
-f=int(1.5*SR);m[-f:]*=np.linspace(1,0,f)[:,None]**1.3;m[:3000]*=np.linspace(0,1,3000)[:,None]
+# 歌曲音量全程固定（使用者不要忽大忽小）：不隨旁白閃避，再把歌曲本身的起伏壓平
+on=np.zeros(n)
+for s,y in V:on[int(s*SR):int(s*SR)+len(y)]=1
+def level(x,win,lo,hi):
+    w=np.hanning(int(win*SR));w/=w.sum();from scipy.signal import fftconvolve as F
+    e=np.sqrt(np.maximum(F((x**2).mean(1),w,'same'),1e-9));r=np.sqrt(np.mean(e[e>.25*e.max()]**2));return x*np.clip(r/e,lo,hi)[:,None]
+vox=level(voc-ins,.8,.4,1.5);bed=level(ins,2.,.6,1.6)
+m=bed+vox*.75;m=level(m,1.5,.6,1.6)
+m*=10**(-30.5/20)/np.sqrt((m.mean(1)**2).mean())
+f=int(1.2*SR);m[-f:]*=np.linspace(1,0,f)[:,None];m[:3000]*=np.linspace(0,1,3000)[:,None]
 sf.write('mix2.wav',(v[:,None]+m)*.9,SR,subtype='FLOAT')
-q=lambda x,c:20*np.log10(np.sqrt((x[c>.9]**2).mean()));print('narr',q(v,on),'song under',q(m.mean(1),on),'song gap',20*np.log10(np.sqrt((m.mean(1)[on<.1]**2).mean())))
+db=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9);M=m.mean(1);print('narr',db(v[on>0]),'song',db(M))
+print('song/s',[round(db(M[j*SR:(j+1)*SR]),1) for j in range(52)]);print('vox/s',[round(db(vox[j*SR:(j+1)*SR]),1) for j in range(52)])
