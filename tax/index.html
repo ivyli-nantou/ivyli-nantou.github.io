@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>房地買賣稅費試算｜李曉盈 草屯房產顧問</title>
+<meta name="description" content="草屯、南投房屋土地買賣稅費試算：輸入成交價、公告土地現值、房屋評定現值，估算賣方的土地增值稅、房地合一稅，買方的契稅、印花稅、登記規費，以及房屋稅、地價稅分算。僅供估算，實際以稅單為準。">
+<meta name="theme-color" content="#0f5257">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f8f7,#0f1b1b);--panel:light-dark(#e3efed,#1d3333);--card:light-dark(#ffffff,#172626);--ink:light-dark(#14302f,#e8f1ef);--mute:light-dark(#5b706e,#9db4b1);--line:light-dark(#dbe4e2,#2a3f3e);--brand:light-dark(#0f5257,#5cc2c0);--red:light-dark(#e4572e,#ff7a52);--redtext:light-dark(#c4452a,#ff7a52);--soft:light-dark(#e3efed,#1d3333);--accent:var(--red);--muted:var(--mute);--display:"Noto Serif TC","Songti TC",serif;--body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--body);overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:var(--display);line-height:1.25;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}
+h2{font-size:20px;margin-bottom:10px}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header{background:var(--panel);border-bottom:4px solid var(--red)}
+header p{margin:8px 0 0;color:var(--mute);max-width:70ch}
+.warn-top{display:inline-block;margin-top:12px;font-weight:700;color:var(--redtext)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+button{font:700 15px var(--body);min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--brand);background:var(--card);color:var(--brand);cursor:pointer}
+button[aria-pressed=true]{background:var(--brand);color:var(--card)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto}
+main .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(16px,3vw,36px);align-items:start}
+@media(max-width:860px){main .wrap{grid-template-columns:minmax(0,1fr)}}
+fieldset{border:0;border-top:2px solid var(--brand);margin:0 0 22px;padding:12px 0 0}
+legend{font:700 17px var(--body);padding-right:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px 14px}
+label{display:block;font-size:14px;color:var(--mute)}
+label b{display:block;color:var(--ink);font-weight:600;font-size:15px;margin-bottom:4px}
+input,select{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;color:var(--ink);font-size:15px}
+.chk input{width:22px;min-height:22px;height:22px;flex:none}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+[hidden]{display:none!important}
+#out{position:sticky;top:12px}
+@media(max-width:860px){#out{position:static}}
+.totals{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--panel);border-radius:8px;overflow:hidden}
+.tot{padding:16px}
+.tot+.tot{border-left:1px solid var(--line)}
+.tot span{display:block;font-size:15px;color:var(--mute)}
+.tot strong{display:block;font:700 clamp(28px,4.6vw,44px)/1.05 var(--body);margin-top:4px}
+.tot small{display:block;font-size:14px;color:var(--mute);margin-top:4px}
+.tot.s strong{color:var(--redtext)}.tot:not(.s) strong{color:var(--brand)}
+.list{margin-top:18px}
+.item{border-bottom:1px solid var(--line);padding:10px 0}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.row .nm{font-weight:600}
+.row .am{font:600 18px var(--body);white-space:nowrap}
+details.f summary{cursor:pointer;font-size:13px;color:var(--mute);min-height:28px;list-style-position:inside}
+details.f div{font-size:14px;color:var(--mute);margin:4px 0 0;overflow-wrap:anywhere}
+.empty{color:var(--mute);font-size:15px;padding:10px 0}
+.warn{color:var(--redtext);font-size:14px;margin:10px 0 0}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--line);margin:6px 0}
+.bar i{display:block;background:var(--red)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center}
+#copymsg{font-size:14px;color:var(--mute)}
+.notes{background:var(--panel)}
+.notes .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
+.notes ul{margin:0;padding-left:20px}
+.notes li{margin-bottom:6px;font-size:15px}
+.notes a{color:inherit}
+footer{font-size:14px;color:var(--mute)}
+.back{display:inline-block;font-size:15px;color:var(--red);text-decoration:none;font-weight:700;margin-bottom:10px;min-height:32px}
+footer.site{border-top:1px solid var(--line);font-size:13px;padding:16px max(4vw,16px) 10px;max-width:1240px;margin:0 auto}footer.site p{margin:2px 0}footer.site b{color:var(--ink)}footer.site a{color:var(--brand)}
+/* 底部分頁列（與首頁相同） */
+.tab{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(60,40,10,.08);padding:0 4px env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(5,1fr);align-items:end}
+.tab a{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;height:66px;padding-bottom:9px;color:var(--muted);text-decoration:none;font-size:13px;font-weight:700}
+.tab svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tab .ln{color:#06c755}.tab .ln svg{fill:#06c755;stroke:none}
+.tab .me{position:relative;color:var(--accent)}
+.tab .me span{position:absolute;bottom:31px;left:50%;width:66px;height:66px;margin-left:-33px;border-radius:50%;overflow:hidden;background:var(--soft);border:3px solid #fff;box-shadow:0 4px 14px rgba(60,40,10,.22),0 0 0 2px var(--accent)}
+.tab .me img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.tab .me i{position:absolute;right:-2px;bottom:-1px;width:24px;height:24px;border-radius:50%;background:var(--accent);display:grid;place-items:center;border:2px solid #fff}
+.tab .me i svg{width:12px;height:12px;stroke:#fff;stroke-width:2.6}
+@media (min-width:760px){.tab{left:50%;right:auto;width:560px;margin-left:-280px;border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0}}
+
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <a class="back" href="../">← 回曉盈首頁</a>
+  <h1>房地買賣稅費試算</h1>
+  <p>輸入物件資料，分開估出賣方與買方各要負擔的稅費，每一項都附計算式。看不懂或想確認，歡迎打電話或 LINE 問曉盈。</p>
+  <span class="warn-top">僅供估算，實際以稅單為準。</span>
+  <div class="presets" id="presets">
+    <button type="button" data-case="A">範例A：草屯透天・一般稅率</button>
+    <button type="button" data-case="B">範例B：自用住宅</button>
+    <button type="button" data-case="C">範例C：持有未滿2年</button>
+    <button type="button" id="clear">清空重填</button>
+  </div>
+  <p class="hint">範例數字為示範用的假設值，不是實際物件。</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+<form id="f" autocomplete="off" novalidate>
+  <fieldset><legend>物件資料</legend><div class="grid">
+    <label><b>成交總價（萬元）</b><input id="price" type="number" inputmode="decimal" step="any" min="0"></label>
+    <label><b>土地面積（㎡，持分後）</b><input id="area" type="number" inputmode="decimal" step="any" min="0"></label>
+    <label><b>當期公告土地現值（元/㎡）</b><input id="landNow" type="number" inputmode="decimal" step="any" min="0"></label>
+    <label><b>前次移轉現值（元/㎡）</b><input id="landPrev" type="number" inputmode="decimal" step="any" min="0"><span class="hint">或原規定地價</span></label>
+    <label><b>消費者物價指數（%）</b><input id="cpi" type="number" inputmode="decimal" step="any" min="0"><span class="hint">財政部每月公告，依前次移轉年月查</span></label>
+    <label><b>改良土地費用等（元）</b><input id="improve" type="number" inputmode="decimal" step="any" min="0"><span class="hint">含已繳工程受益費、重劃費用</span></label>
+    <label><b>土地持有期間</b><select id="hold"><option value="y0">20年以下</option><option value="y20">超過20年</option><option value="y30">超過30年</option><option value="y40">超過40年</option></select><span class="hint">自前次移轉起算</span></label>
+    <label><b>土地類別</b><select id="urban"><option value="urban">都市土地</option><option value="rural">非都市土地</option></select></label>
+    <label><b>申報地價（元/㎡）</b><input id="declared" type="number" inputmode="decimal" step="any" min="0"><span class="hint">算登記費用，地價稅單上可查</span></label>
+    <label><b>房屋評定現值（元）</b><input id="houseVal" type="number" inputmode="decimal" step="any" min="0"><span class="hint">房屋稅單上的課稅現值</span></label>
+  </div></fieldset>
+
+  <fieldset><legend>賣方條件</legend><div class="grid">
+    <label><b>土地增值稅稅率</b><select id="self"><option value="no">一般稅率</option><option value="once">自用住宅・一生一次</option><option value="house">自用住宅・一生一屋</option></select></label>
+    <label><b>房地取得時間</b><select id="acq"><option value="new">105年1月1日以後（房地合一）</option><option value="old">104年12月31日以前（舊制）</option></select></label>
+  </div>
+  <div class="grid" id="newBox" style="margin-top:12px">
+    <label><b>取得成本（萬元）</b><input id="cost" type="number" inputmode="decimal" step="any" min="0"><span class="hint">買進總價，可加計當時契稅、代書等</span></label>
+    <label><b>可列舉費用（元）</b><input id="exp" type="number" inputmode="decimal" step="any" min="0"><span class="hint">留空＝按成交價3%、最多30萬</span></label>
+    <label><b>房地持有期間</b><select id="hh"><option value="h2">2年以內（45%）</option><option value="h5">超過2年、未逾5年（35%）</option><option value="h10">超過5年、未逾10年（20%）</option><option value="h99">超過10年（15%）</option></select></label>
+    <label class="chk"><input id="selfUse" type="checkbox">符合自住房地優惠（設籍並居住滿6年等）</label>
+  </div>
+  <div class="grid" id="oldBox" style="margin-top:12px" hidden>
+    <label><b>房屋所在鄉鎮</b><select id="town"></select></label>
+    <label><b>所得標準（% of 評定現值）</b><input id="std" type="number" inputmode="decimal" step="any" min="0"><span class="hint">114年度財政部標準</span></label>
+    <label><b>賣方綜所稅邊際稅率</b><select id="mr"><option value="5">5%</option><option value="12">12%</option><option value="20">20%</option><option value="30">30%</option><option value="40">40%</option></select></label>
+  </div></fieldset>
+
+  <fieldset><legend>買方登記</legend><div class="grid">
+    <label><b>書狀張數</b><input id="books" type="number" inputmode="numeric" step="1" min="0"><span class="hint">土地、建物各一筆通常是2張</span></label>
+    <label><b>貸款設定金額（萬元）</b><input id="loan" type="number" inputmode="decimal" step="any" min="0"><span class="hint">沒有貸款留空</span></label>
+  </div></fieldset>
+
+  <fieldset><legend>房屋稅、地價稅分算</legend><div class="grid">
+    <label><b>交屋日</b><input id="hand" type="date"></label>
+    <label><b>房屋稅年額（元）</b><input id="houseTax" type="number" inputmode="decimal" step="any" min="0"></label>
+    <label><b>地價稅年額（元）</b><input id="landTax" type="number" inputmode="decimal" step="any" min="0"></label>
+  </div><p class="hint">交屋日前由賣方負擔、交屋日當天起由買方負擔，按日分算。</p></fieldset>
+
+  <fieldset><legend>自行輸入的費用</legend><div class="grid">
+    <label><b>賣方仲介服務費（元）</b><input id="agS" type="number" inputmode="decimal" step="any" min="0"></label>
+    <label><b>賣方代書費（元）</b><input id="scS" type="number" inputmode="decimal" step="any" min="0"></label>
+    <label><b>賣方其他（元）</b><input id="otS" type="number" inputmode="decimal" step="any" min="0"></label>
+    <label><b>買方仲介服務費（元）</b><input id="agB" type="number" inputmode="decimal" step="any" min="0"></label>
+    <label><b>買方代書費（元）</b><input id="scB" type="number" inputmode="decimal" step="any" min="0"></label>
+    <label><b>買方其他（元）</b><input id="otB" type="number" inputmode="decimal" step="any" min="0"><span class="hint">如履約保證費</span></label>
+  </div></fieldset>
+</form>
+
+<section id="out" aria-live="polite">
+  <div class="totals">
+    <div class="tot s"><span>賣方約負擔</span><strong id="sT">0</strong><small id="sW"></small></div>
+    <div class="tot"><span>買方約負擔</span><strong id="bT">0</strong><small id="bW"></small></div>
+  </div>
+  <div id="warns"></div>
+  <div class="list"><h2>賣方項目</h2><div id="sL"></div></div>
+  <div class="list"><h2>買方項目</h2><div id="bL"></div></div>
+  <div class="list"><h2>稅費分算</h2><div id="pL"></div></div>
+  <div class="actions"><button type="button" id="copy">複製試算結果</button><span id="copymsg"></span></div>
+</section>
+</div></main>
+
+<section class="band notes"><div class="wrap">
+  <div>
+    <h2>計算依據</h2>
+    <ul>
+      <li>土地增值稅：漲價倍數未達100%課20%，100%～未達200%課30%，200%以上課40%；持有超過20、30、40年者第2、3級減徵20%、30%、40%。賣方（原所有權人）繳納。</li>
+      <li>自用住宅用地10%：一生一次都市3公畝、非都市7公畝；一生一屋都市1.5公畝、非都市3.5公畝，另需持有及設籍滿6年、出售前5年無出租營業、名下無其他房屋。超過面積部分按一般稅率。</li>
+      <li>房地合一稅2.0：105年以後取得、110年7月1日以後出售；課稅所得＝成交價−成本−費用−土地漲價總數額。自住房地400萬以下免稅，超過部分10%。移轉登記次日起30日內申報，虧損也要申報。</li>
+      <li>舊制：104年以前取得者土地交易所得免稅，房屋交易所得併入綜所稅；未能提出實際成本時以房屋評定現值乘所得標準估算。</li>
+      <li>契稅：買方繳，按房屋評定（標準）價格6%。印花稅：公契按金額千分之一，本頁以土地公告現值加房屋評定現值計，實務多由買方負擔。</li>
+      <li>登記費：土地按申報地價、建物按契稅核定契價，千分之一；書狀每張80元；抵押權設定按設定金額千分之一。</li>
+      <li>房屋稅課稅期間為上年7/1至當年6/30，2月末日登記名義人繳；地價稅為1/1至12/31，8/31登記名義人繳。稅局不分算，本頁按日分算供雙方找補。</li>
+    </ul>
+  </div>
+  <div>
+    <h2>尚未算入或需另外確認</h2>
+    <ul>
+      <li>重購退稅、土地增值稅重購退稅、非自願因素等特殊減免。</li>
+      <li>非境內居住者、法人、繼承或贈與取得的成本認定。</li>
+      <li>舊制成交價達2,200萬時改按房屋收入20%計；每坪單價35萬以上也適用，本頁未判斷單價，請自行留意。</li>
+      <li>重新規定地價後增繳的地價稅可抵土增稅（上限5%），本頁未扣。</li>
+      <li>仲介服務費法定上限合計不超過成交價6%，實際依委託契約。</li>
+    </ul>
+    <h2 style="margin-top:18px">資料來源</h2>
+    <ul>
+      <li><a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-saving-manual/local/land-value-increment-tax/noaGA0q">財政部稅務入口網：土地增值稅稅率</a></li>
+      <li><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=g0340096">全國法規資料庫：土地稅法</a></li>
+      <li><a href="https://download.tax.nat.gov.tw/irn/IRN2_QA.pdf">財政部：房地合一稅2.0問答</a></li>
+      <li><a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-saving-manual/local/deed-tax/YQZLEmg">財政部稅務入口網：契稅</a></li>
+      <li><a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-saving-manual/local/stamp-tax/n10kBpY">財政部稅務入口網：印花稅</a></li>
+      <li><a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-saving-manual/local/house-tax/jwmKAqG">財政部稅務入口網：房屋稅</a></li>
+      <li><a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-saving-manual/local/land-value-tax/bD9Bk19">財政部稅務入口網：地價稅</a></li>
+      <li><a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-q-and-a/national/individual-income-tax/taxation-scope/which-income/r8q3EDv">財政部稅務入口網：114年度出售房屋所得標準</a></li>
+      <li><a href="https://land.tycg.gov.tw/home.jsp?aplistdn=ou%3Ddata%2Cou%3Dlao_c_m16%2Cou%3Dlao_common%2Cou%3Dap_root%2Co%3Dtycg%2Cc%3Dtw&dataserno=201608300025&id=45&mcustomize=multimessages_view.jsp&parentpath=&toolsflag=Y">桃園市政府地政局：買賣登記規費</a></li>
+    </ul>
+  </div>
+</div></section>
+<footer class="band"><div class="wrap">資料更新：民國116年1月1日。僅供估算，實際稅額以稅捐機關核發的稅單、地政事務所收費為準。</div></footer>
+<footer class="site">
+  <p><b>全長鴻不動產有限公司</b>　永慶不動產草屯幸福加盟店</p>
+  <p>房產顧問：李曉盈　<a href="tel:0933419819">0933-419819</a>　LINE：<a href="https://lin.ee/EuOuD2A" target="_blank" rel="noopener">lin.ee/EuOuD2A</a></p>
+  <p>經紀人（112）投縣字第00253號</p>
+  <p>營業員 李曉盈（101）登字第213472號</p>
+  <p>營業員 李明杰（109）登字第379220號</p>
+</footer>
+<nav class="tab" aria-label="快速連結">
+  <a href="../"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg>首頁</a>
+  <a href="../#all"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/><path d="M7.5 11 10.5 8.5 13.5 11v2.5h-6z"/></svg>找房子</a>
+  <a href="tel:0933419819" class="me" aria-label="打電話給李曉盈 0933-419819"><span><img src="../portrait.jpg" alt=""><i><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i></span>打給曉盈</a>
+  <a href="../#calc"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M8 18h2M12 18h2M16 14.5V18"/></svg>房貸試算</a>
+  <a href="https://lin.ee/EuOuD2A" target="_blank" rel="noopener" class="ln"><svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8.1-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8"/></svg>加 LINE</a>
+</nav>
+
+<script>
+/* 房地買賣稅費試算：計算邏輯（頁面與核對腳本共用） */
+(function (root) {
+  const W = 10000;
+  const n = (v) => {
+    const x = Number(String(v ?? '').replace(/,/g, ''));
+    return Number.isFinite(x) ? x : 0;
+  };
+  const has = (v) => String(v ?? '').trim() !== '';
+  const r0 = (x) => Math.round(x);
+  const fmt = (x) => Math.round(x).toLocaleString('zh-TW');
+  const pct = (x) => `${+(x * 100).toFixed(2)}%`;
+
+  // 土地增值稅：一般稅率（含長期持有減徵），回傳 {tax, f}
+  const LVIT = {
+    // 減徵級距：[第2級稅率, 第2級係數, 第3級稅率, 第3級係數]
+    y0: [0.30, 0.10, 0.40, 0.30, '20年以下'],
+    y20: [0.28, 0.08, 0.36, 0.24, '超過20年'],
+    y30: [0.27, 0.07, 0.34, 0.21, '超過30年'],
+    y40: [0.26, 0.06, 0.32, 0.18, '超過40年'],
+  };
+  function lvitGeneral(B, A, hold) {
+    if (B <= 0) return { tax: 0, f: '漲價總數額 ≤ 0，不課徵' };
+    const t = LVIT[hold] || LVIT.y0;
+    const m = A > 0 ? B / A : Infinity;
+    if (m < 1) return { tax: B * 0.2, f: `漲價倍數 ${pct(m)}（未達100%）：${fmt(B)} × 20%` };
+    if (m < 2) return { tax: B * t[0] - A * t[1], f: `漲價倍數 ${pct(m)}（100%～未達200%，持有${t[4]}）：${fmt(B)} × ${pct(t[0])} − ${fmt(A)} × ${pct(t[1])}` };
+    return { tax: B * t[2] - A * t[3], f: `漲價倍數 ${pct(m)}（200%以上，持有${t[4]}）：${fmt(B)} × ${pct(t[2])} − ${fmt(A)} × ${pct(t[3])}` };
+  }
+
+  const HR = { h2: [0.45, '2年以內'], h5: [0.35, '超過2年、未逾5年'], h10: [0.20, '超過5年、未逾10年'], h99: [0.15, '超過10年'] };
+
+  // 分算：period [start, end) 以交屋日 d 切開；交屋日當天起歸買方
+  const dayMs = 86400000;
+  const ymd = (y, m, d) => Date.UTC(y, m - 1, d);
+  function prorate(total, dateStr, kind) {
+    const mt = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr || '');
+    if (!mt || !(total > 0)) return null;
+    const [y, m, d] = [+mt[1], +mt[2], +mt[3]];
+    const t = ymd(y, m, d);
+    let s, e;
+    if (kind === 'house') { // 上一年7/1～當年6/30
+      s = m >= 7 ? ymd(y, 7, 1) : ymd(y - 1, 7, 1);
+      e = m >= 7 ? ymd(y + 1, 7, 1) : ymd(y, 7, 1);
+    } else { s = ymd(y, 1, 1); e = ymd(y + 1, 1, 1); }
+    const all = Math.round((e - s) / dayMs), sd = Math.round((t - s) / dayMs);
+    const sell = r0(total * sd / all);
+    const lab = (x) => { const dt = new Date(x); return `${dt.getUTCFullYear() - 1911}/${dt.getUTCMonth() + 1}/${dt.getUTCDate()}`; };
+    return { sell, buy: total - sell, sd, bd: all - sd, all, period: `${lab(s)}～${lab(e - dayMs)}` };
+  }
+
+  function calc(i) {
+    const price = n(i.price) * W;
+    const area = n(i.area);
+    const landNow = n(i.landNow) * area;             // 申報移轉現值（當期公告土地現值×面積）
+    const landPrevRaw = n(i.landPrev) * area;        // 前次移轉現值總額
+    const cpi = n(i.cpi) || 100;
+    const A = landPrevRaw * cpi / 100;               // 物價指數調整後
+    const improve = n(i.improve);
+    const B = landNow - A - improve;                 // 土地漲價總數額
+    const houseVal = n(i.houseVal);
+    const declared = n(i.declared) * area;           // 申報地價總額
+    const urban = i.urban !== 'rural';
+    const seller = [], buyer = [], warn = [];
+
+    // 土地增值稅
+    if (area > 0 && landNow > 0) {
+      let tax = 0, f = [];
+      f.push(`漲價總數額 = ${fmt(landNow)}（申報移轉現值）− ${fmt(landPrevRaw)} × ${cpi}%（物價指數）${improve ? ` − ${fmt(improve)}（改良費用等）` : ''} = ${fmt(B)}`);
+      const lim = i.self === 'once' ? (urban ? 300 : 700) : i.self === 'house' ? (urban ? 150 : 350) : 0;
+      if (lim > 0 && B > 0) {
+        const r = Math.min(1, lim / area);
+        const selfTax = B * r * 0.1;
+        tax += selfTax;
+        f.push(`自用住宅（${i.self === 'once' ? '一生一次' : '一生一屋'}，${urban ? '都市' : '非都市'}上限 ${lim}㎡）：${fmt(B * r)} × 10% = ${fmt(selfTax)}`);
+        if (r < 1) {
+          const g = lvitGeneral(B * (1 - r), A * (1 - r), i.hold);
+          tax += g.tax;
+          f.push(`超過面積部分（${+(area - lim).toFixed(2)}㎡）按一般稅率：${g.f} = ${fmt(g.tax)}`);
+        }
+      } else {
+        const g = lvitGeneral(B, A, i.hold);
+        tax = g.tax; f.push(`一般稅率：${g.f} = ${fmt(g.tax)}`);
+      }
+      seller.push({ k: 'lvit', name: '土地增值稅', amt: r0(tax), f });
+    }
+
+    // 房地合一稅（105年以後取得）或舊制房屋交易所得
+    if (price > 0) {
+      if (i.acq !== 'old') {
+        const cost = n(i.cost) * W;
+        const expAuto = !has(i.exp);
+        const exp = expAuto ? Math.min(price * 0.03, 300000) : n(i.exp);
+        const Bd = Math.max(B, 0);
+        const inc = price - cost - exp - Bd;
+        const f = [`課稅所得 = ${fmt(price)}（成交價）− ${fmt(cost)}（取得成本）− ${fmt(exp)}（費用${expAuto ? '，未提示證明按成交價3%、上限30萬' : ''}）− ${fmt(Bd)}（土地漲價總數額）= ${fmt(inc)}`];
+        let tax = 0;
+        if (!(cost > 0)) warn.push('房地合一稅需要取得成本，請填入買進時的總價。');
+        if (inc <= 0) f.push('課稅所得 ≤ 0，無應納稅額（仍須申報）');
+        else if (i.selfUse) {
+          tax = Math.max(0, inc - 4000000) * 0.1;
+          f.push(`自住房地優惠：(${fmt(inc)} − 4,000,000) × 10% = ${fmt(tax)}`);
+        } else {
+          const h = HR[i.hh] || HR.h2;
+          tax = inc * h[0];
+          f.push(`持有${h[1]}：${fmt(inc)} × ${pct(h[0])} = ${fmt(tax)}`);
+        }
+        seller.push({ k: 'hil', name: '房地合一稅', amt: r0(tax), f });
+      } else {
+        const std = n(i.std) / 100, mr = n(i.mr) / 100;
+        let inc, f = [];
+        if (price >= 22000000 && landNow + houseVal > 0) {
+          const hRev = price * houseVal / (landNow + houseVal);
+          inc = hRev * 0.2;
+          f.push(`成交價達2,200萬：房屋收入 = ${fmt(price)} × ${fmt(houseVal)} ÷ (${fmt(landNow)} + ${fmt(houseVal)}) = ${fmt(hRev)}；所得 = ${fmt(hRev)} × 20% = ${fmt(inc)}`);
+        } else {
+          inc = houseVal * std;
+          f.push(`房屋交易所得 = ${fmt(houseVal)}（房屋評定現值）× ${pct(std)}（所得標準）= ${fmt(inc)}`);
+        }
+        const tax = inc * mr;
+        f.push(`併入綜合所得稅，以邊際稅率 ${pct(mr)} 估：${fmt(inc)} × ${pct(mr)} = ${fmt(tax)}；土地交易所得免稅`);
+        seller.push({ k: 'old', name: '財產交易所得稅（舊制，估）', amt: r0(tax), f });
+      }
+    }
+
+    // 買方：契稅、印花稅、規費
+    if (houseVal > 0) buyer.push({ k: 'deed', name: '契稅', amt: r0(houseVal * 0.06), f: [`${fmt(houseVal)}（房屋評定現值）× 6%`] });
+    if (landNow + houseVal > 0) buyer.push({ k: 'stamp', name: '印花稅（公契）', amt: Math.floor((landNow + houseVal) * 0.001), f: [`(${fmt(landNow)} 土地公告現值 + ${fmt(houseVal)} 房屋評定現值) × 0.1%`] });
+    if (declared + houseVal > 0) {
+      if (!(declared > 0)) warn.push('登記費的土地部分要用申報地價，請填入申報地價。');
+      buyer.push({ k: 'reg', name: '移轉登記費', amt: r0((declared + houseVal) * 0.001), f: [`(${fmt(declared)} 申報地價總額 + ${fmt(houseVal)} 建物契價) × 0.1%`] });
+    }
+    const books = has(i.books) ? n(i.books) : 0;
+    if (books > 0) buyer.push({ k: 'book', name: '書狀費', amt: books * 80, f: [`${books} 張 × 80元`] });
+    const loan = n(i.loan) * W;
+    if (loan > 0) buyer.push({ k: 'mort', name: '抵押權設定登記費', amt: r0(loan * 0.001) + 80, f: [`${fmt(loan)}（設定金額）× 0.1% + 書狀費 80元`] });
+
+    // 自填費用
+    const own = [['agS', '仲介服務費', seller], ['scS', '代書費', seller], ['otS', '其他費用', seller], ['agB', '仲介服務費', buyer], ['scB', '代書費', buyer], ['otB', '其他費用（如履約保證）', buyer]];
+    for (const [key, name, list] of own) if (n(i[key]) > 0) list.push({ k: key, name, amt: r0(n(i[key])), f: ['自行輸入'] });
+
+    // 房屋稅、地價稅分算
+    const split = [];
+    const ph = prorate(n(i.houseTax), i.hand, 'house');
+    if (ph) split.push({ name: '房屋稅', ...ph, total: n(i.houseTax) });
+    const pl = prorate(n(i.landTax), i.hand, 'land');
+    if (pl) split.push({ name: '地價稅', ...pl, total: n(i.landTax) });
+
+    const sum = (l) => l.reduce((s, x) => s + x.amt, 0);
+    return { seller, buyer, split, warn, B, A, landNow, sellerSum: sum(seller) + split.reduce((s, x) => s + x.sell, 0), buyerSum: sum(buyer) + split.reduce((s, x) => s + x.buy, 0) };
+  }
+
+  const api = { calc, prorate, lvitGeneral, fmt };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.TaxCalc = api;
+})(this);
+
+</script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const F = ['price','area','landNow','landPrev','cpi','improve','hold','urban','declared','houseVal','self','acq','cost','exp','hh','selfUse','town','std','mr','books','loan','hand','houseTax','landTax','agS','scS','otS','agB','scB','otB'];
+const TOWNS = [['草屯鎮',15],['南投市',19],['埔里鎮',16],['竹山鎮',12],['集集鎮',10],['名間鄉',12],['鹿谷鄉',13],['中寮鄉',9],['魚池鄉',9],['國姓鄉',9],['水里鄉',11],['信義鄉',9],['其他地區（含仁愛鄉）',8],['自行輸入','']];
+$('town').innerHTML = TOWNS.map(([t], k) => `<option value="${k}">${t}</option>`).join('');
+const CASES = {
+  A: {price:1280,area:120,landNow:24000,landPrev:8000,cpi:128.6,improve:'',hold:'y20',urban:'urban',declared:4800,houseVal:420000,self:'no',acq:'old',town:'0',std:15,mr:'12',books:2,loan:'',hand:'2027-03-15',houseTax:6200,landTax:2100},
+  B: {price:1580,area:150,landNow:26000,landPrev:19000,cpi:112.4,improve:'',hold:'y0',urban:'urban',declared:5200,houseVal:580000,self:'once',acq:'new',cost:1050,exp:'',hh:'h10',selfUse:true,books:2,loan:1200,hand:'2027-08-20',houseTax:8400,landTax:3000},
+  C: {price:980,area:80,landNow:22000,landPrev:21000,cpi:101.8,improve:'',hold:'y0',urban:'urban',declared:4400,houseVal:350000,self:'no',acq:'new',cost:880,exp:250000,hh:'h2',selfUse:false,books:2,loan:'',hand:'2027-01-20',houseTax:4800,landTax:1500}
+};
+const val = (id) => { const e = $(id); return e.type === 'checkbox' ? e.checked : e.value; };
+const setAll = (o) => {
+  for (const id of F) {
+    const e = $(id); if (!e) continue;
+    if (e.type === 'checkbox') e.checked = !!o[id];
+    else if (e.tagName === 'SELECT') e.value = o[id] ?? e.options[0].value;
+    else e.value = o[id] ?? '';
+  }
+  update();
+};
+const wan = (x) => `約 ${(x / 10000).toLocaleString('zh-TW', {maximumFractionDigits: 1})} 萬元`;
+const itemHtml = (x) => `<div class="item"><div class="row"><span class="nm">${esc(x.name)}</span><span class="am">${esc(TaxCalc.fmt(x.amt))} 元</span></div><details class="f"><summary>計算式</summary>${x.f.map((l) => `<div>${esc(l)}</div>`).join('')}</details></div>`;
+let last = null;
+function update() {
+  $('newBox').hidden = $('acq').value === 'old';
+  $('oldBox').hidden = $('acq').value !== 'old';
+  const i = {}; for (const id of F) i[id] = val(id);
+  const r = TaxCalc.calc(i); last = r;
+  $('sT').textContent = TaxCalc.fmt(r.sellerSum) + ' 元';
+  $('bT').textContent = TaxCalc.fmt(r.buyerSum) + ' 元';
+  $('sW').textContent = r.sellerSum ? wan(r.sellerSum) : '';
+  $('bW').textContent = r.buyerSum ? wan(r.buyerSum) : '';
+  $('warns').innerHTML = r.warn.map((w) => `<p class="warn">${esc(w)}</p>`).join('');
+  $('sL').innerHTML = r.seller.length ? r.seller.map(itemHtml).join('') : '<p class="empty">填入成交價與土地資料後顯示。</p>';
+  $('bL').innerHTML = r.buyer.length ? r.buyer.map(itemHtml).join('') : '<p class="empty">填入房屋評定現值與土地資料後顯示。</p>';
+  $('pL').innerHTML = r.split.length ? r.split.map((s) => `<div class="item"><div class="row"><span class="nm">${esc(s.name)} ${esc(TaxCalc.fmt(s.total))} 元</span><span class="am">賣 ${esc(TaxCalc.fmt(s.sell))}／買 ${esc(TaxCalc.fmt(s.buy))}</span></div><div class="bar" aria-hidden="true"><i style="width:${(s.sd / s.all * 100).toFixed(2)}%"></i></div><div class="hint">課稅期間 ${esc(s.period)}，賣方 ${s.sd} 天、買方 ${s.bd} 天（共 ${s.all} 天）</div></div>`).join('') : '<p class="empty">填入交屋日與稅額後顯示。</p>';
+}
+$('town').addEventListener('change', () => { const t = TOWNS[+$('town').value]; if (t && t[1] !== '') $('std').value = t[1]; update(); });
+$('f').addEventListener('input', update);
+$('f').addEventListener('change', update);
+$('f').addEventListener('submit', (e) => e.preventDefault());
+const pressed = (k) => document.querySelectorAll('[data-case]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.case === k)));
+document.querySelectorAll('[data-case]').forEach((b) => b.addEventListener('click', () => { setAll(CASES[b.dataset.case]); pressed(b.dataset.case); }));
+$('clear').addEventListener('click', () => { setAll({town:'0', std:15, books:2}); pressed(''); });
+$('copy').addEventListener('click', () => {
+  if (!last) return;
+  const L = (x) => `・${x.name}：${TaxCalc.fmt(x.amt)} 元`;
+  const txt = ['【房地買賣稅費試算】僅供估算，實際以稅單為準',
+    `賣方約負擔 ${TaxCalc.fmt(last.sellerSum)} 元`, ...last.seller.map(L), ...last.split.map((s) => `・${s.name}分算：${TaxCalc.fmt(s.sell)} 元`),
+    `買方約負擔 ${TaxCalc.fmt(last.buyerSum)} 元`, ...last.buyer.map(L), ...last.split.map((s) => `・${s.name}分算：${TaxCalc.fmt(s.buy)} 元`)].join('\n');
+  navigator.clipboard.writeText(txt).then(() => { $('copymsg').textContent = '已複製，可以貼到 LINE。'; }, () => { $('copymsg').textContent = '這個瀏覽器不讓複製，請改用截圖。'; });
+});
+setAll(CASES.A); pressed('A');
+}
+</script>
+
+</body>
+</html>
