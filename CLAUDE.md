@@ -51,6 +51,7 @@
 - 上方選單「追蹤曉盈」連到 `#follow`：LINE、臉書社團、臉書粉專三張卡片。聯絡區也有社團、粉專按鈕（臉書藍 `.btn.fb`）。
 - 社團 https://www.facebook.com/groups/366189007444449/ ；粉專 https://www.facebook.com/ivyli.nantou
 - 不要用臉書的 /share/ 短網址：在臉書 App 內建瀏覽器裡常出現「找不到頁面」。臉書連結也不加 target="_blank"，免得在 App 裡一直疊新視窗。
+- 手機點 `.btn.fb` 會先用 `fb://facewebmodal/f?href=` 打開臉書 App，1.5 秒沒反應才開網頁（臉書內建瀏覽器開 facebook.com 會進不去）。
 
 ## 底部分頁列
 - 首頁最下方固定 `.tab`：首頁／找房子（#all）／中間大頭照「打給曉盈」（tel）／房貸試算（#calc）／加 LINE。仿使用者提供的房仲網站樣式，捲到哪區就亮哪個。

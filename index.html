@@ -842,5 +842,13 @@ $('form').addEventListener('submit', async e => {
 });
 </script>
 
+<script>
+/* 臉書連結：手機上直接用臉書 App 打開（在臉書內建瀏覽器裡開 facebook.com 常會失敗），沒有 App 才開網頁 */
+(function(){var ua=navigator.userAgent;if(!/iPhone|iPad|iPod|Android/i.test(ua))return;
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.btn.fb');if(!a)return;
+e.preventDefault();var h=a.href,t=setTimeout(function(){if(!document.hidden)location.href=h;},1500);
+document.addEventListener('visibilitychange',function(){if(document.hidden)clearTimeout(t);},{once:true});
+location.href='fb://facewebmodal/f?href='+encodeURIComponent(h);});})();
+</script>
 </body>
 </html>
