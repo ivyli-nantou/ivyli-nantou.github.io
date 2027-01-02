@@ -49,7 +49,7 @@
 
 ## 追蹤曉盈（原「更多物件」）
 - 上方選單「追蹤曉盈」連到 `#follow`：LINE、臉書社團、臉書粉專三張卡片。聯絡區也有社團、粉專按鈕（臉書藍 `.btn.fb`）。
-- 社團 https://www.facebook.com/groups/366189007444449/ ；粉專 https://www.facebook.com/profile.php?id=100094314955729
+- 社團 https://www.facebook.com/groups/366189007444449/ ；粉專 https://www.facebook.com/ivyli.nantou
 - 不要用臉書的 /share/ 短網址：在臉書 App 內建瀏覽器裡常出現「找不到頁面」。臉書連結也不加 target="_blank"，免得在 App 裡一直疊新視窗。
 
 ## 底部分頁列
