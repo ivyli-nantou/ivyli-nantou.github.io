@@ -8,6 +8,7 @@
 - `photos/`：物件代表照（由更新程式產生）。
 - `listing1.jpg`、`listing2.jpg`、`portrait.jpg`：精選物件海報與本人照片，手動維護。
 - `tools/update.py`：物件更新程式。
+- `tax/index.html`：房地買賣稅費試算頁（首頁房貸試算下方有連結，手動維護）。稅率、所得標準每年可能變，更新時改頁內的 calc 程式與「資料更新」日期。
 
 ## 使用者說「更新物件」或「執行更新程式」時
 1. 網路需要允許：`shop.yungching.com.tw`、`shop.u-trust.com.tw`、`yccdn.yungching.com.tw`。
